@@ -12,6 +12,9 @@ class AppColors {
   static const Color brand = Color(0xFF047857);
   static const Color brandLight = Color(0xFF34D399);
 
+  /// Dark green of the logo tile, for large brand areas.
+  static const Color brandDark = Color(0xFF01241E);
+
   static const Color ink = Color(0xFF0F172A);
   static const Color inkMuted = Color(0xFF64748B);
   static const Color lightBackground = Color(0xFFF8FAFC);

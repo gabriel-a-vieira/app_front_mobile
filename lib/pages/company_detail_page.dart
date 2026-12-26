@@ -9,7 +9,10 @@ import 'package:app_front_mobile/widgets/company_professionals_tab.dart';
 import 'package:app_front_mobile/widgets/company_reviews_tab.dart';
 import 'package:app_front_mobile/widgets/service_booking_modal.dart';
 import 'package:app_front_mobile/theme/app_colors.dart';
+import 'package:app_front_mobile/widgets/common/company_cover.dart';
+import 'package:app_front_mobile/widgets/common/surface_card.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:app_front_mobile/widgets/company_products_tab.dart';
 import 'package:app_front_mobile/widgets/app_scaffold.dart';
@@ -378,19 +381,19 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
   String _dayLabel(String day) {
     switch (day) {
       case 'MONDAY':
-        return 'Segunda-Feira';
+        return 'Segunda-feira';
 
       case 'TUESDAY':
-        return 'Terça-Feira';
+        return 'Terça-feira';
 
       case 'WEDNESDAY':
-        return 'Quarta-Feira';
+        return 'Quarta-feira';
 
       case 'THURSDAY':
-        return 'Quinta-Feira';
+        return 'Quinta-feira';
 
       case 'FRIDAY':
-        return 'Sexta-Feira';
+        return 'Sexta-feira';
 
       case 'SATURDAY':
         return 'Sábado';
@@ -473,19 +476,24 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
               builder: (context, constraints) {
                 final isMobile = constraints.maxWidth < 980;
 
+                final main = Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildMainImage(context),
+                    const SizedBox(height: 22),
+                    _buildHeader(context, isMobile: isMobile),
+                    const SizedBox(height: 28),
+                    _buildTabs(context),
+                    const SizedBox(height: 20),
+                    _buildSelectedTabContent(),
+                    _buildAmenitiesSection(context),
+                  ],
+                );
+
                 if (isMobile) {
                   return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _buildHeader(context),
-                      const SizedBox(height: 20),
-                      _buildMainImage(context),
-                      const SizedBox(height: 28),
-                      _buildComodidadesSection(context),
-                      const SizedBox(height: 32),
-                      _buildTabs(context),
-                      const SizedBox(height: 24),
-                      _buildSelectedTabContent(),
+                      main,
                       const SizedBox(height: 32),
                       _buildSidebar(context),
                     ],
@@ -495,23 +503,7 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
                 return Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      flex: 7,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          _buildHeader(context),
-                          const SizedBox(height: 18),
-                          _buildMainImage(context),
-                          const SizedBox(height: 28),
-                          _buildComodidadesSection(context),
-                          const SizedBox(height: 32),
-                          _buildTabs(context),
-                          const SizedBox(height: 24),
-                          _buildSelectedTabContent(),
-                        ],
-                      ),
-                    ),
+                    Expanded(flex: 7, child: main),
                     const SizedBox(width: 28),
                     Expanded(flex: 4, child: _buildSidebar(context)),
                   ],
@@ -524,102 +516,124 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
     );
   }
 
-  Widget _buildHeader(BuildContext context) {
+  Widget _buildHeader(BuildContext context, {required bool isMobile}) {
     final colorScheme = Theme.of(context).colorScheme;
+    final todayHours = _todayHours();
+
+    final info = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          _displayName,
+          style: TextStyle(
+            color: colorScheme.onSurface,
+            fontSize: 26,
+            fontWeight: FontWeight.w700,
+            height: 1.2,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 16,
+          runSpacing: 6,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            _buildRatingHeader(context),
+            if (widget.company.typeLabel.isNotEmpty)
+              _buildHeaderDetail(
+                context,
+                Icons.storefront_outlined,
+                widget.company.typeLabel,
+              ),
+            if (todayHours != null)
+              _buildHeaderDetail(context, Icons.schedule, todayHours),
+          ],
+        ),
+      ],
+    );
+
+    final favorite = IconButton.outlined(
+      tooltip: _favorited ? 'Remover dos favoritos' : 'Favoritar',
+      onPressed: _toggleFavorite,
+      style: IconButton.styleFrom(
+        fixedSize: const Size(46, 46),
+        side: BorderSide(color: colorScheme.outlineVariant),
+      ),
+      icon: Icon(
+        _favorited ? Icons.favorite : Icons.favorite_border,
+        color: colorScheme.favorite,
+      ),
+    );
+
+    final schedule = FilledButton.icon(
+      onPressed: _openMainSchedule,
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(0, 46),
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      ),
+      icon: const Icon(Icons.calendar_month_outlined, size: 20),
+      label: const Text('Agendar agora'),
+    );
+
+    if (isMobile) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          info,
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(child: schedule),
+              const SizedBox(width: 12),
+              favorite,
+            ],
+          ),
+        ],
+      );
+    }
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ClipOval(
-          child: Container(
-            width: 56,
-            height: 56,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: colorScheme.primary.withOpacity(0.12),
-              border: Border.all(color: colorScheme.primary.withOpacity(0.35)),
-            ),
-            child: (_companyDetail?.imageUrl ?? '').trim().isEmpty
-                ? Icon(Icons.storefront, color: colorScheme.primary, size: 28)
-                : Image.network(
-                    _companyDetail!.imageUrl,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) => Icon(
-                      Icons.storefront,
-                      color: colorScheme.primary,
-                      size: 28,
-                    ),
-                  ),
-          ),
-        ),
-
-        const SizedBox(width: 14),
-
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                _displayName,
-                style: TextStyle(
-                  color: colorScheme.onSurface,
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-
-              const SizedBox(height: 6),
-
-              _buildRatingHeader(context),
-            ],
-          ),
-        ),
-
+        Expanded(child: info),
         const SizedBox(width: 16),
-
-        InkWell(
-          onTap: _toggleFavorite,
-          borderRadius: BorderRadius.circular(999),
-          child: Container(
-            width: 42,
-            height: 42,
-            decoration: BoxDecoration(
-              color: Theme.of(context).brightness == Brightness.dark
-                  ? AppColors.darkSurfaceElevated
-                  : colorScheme.surfaceContainerHighest,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              _favorited ? Icons.favorite : Icons.favorite_border,
-              color: Theme.of(context).colorScheme.favorite,
-            ),
-          ),
-        ),
-
+        favorite,
         const SizedBox(width: 12),
+        schedule,
+      ],
+    );
+  }
 
-        SizedBox(
-          height: 42,
-          child: ElevatedButton(
-            onPressed: _openMainSchedule,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: colorScheme.primary,
-              foregroundColor: colorScheme.onPrimary,
-              padding: const EdgeInsets.symmetric(horizontal: 18),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-              textStyle: const TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            child: const Text('Agendar agora'),
-          ),
+  Widget _buildHeaderDetail(BuildContext context, IconData icon, String text) {
+    final color = Theme.of(context).colorScheme.onSurfaceVariant;
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 17, color: color),
+        const SizedBox(width: 6),
+        Flexible(
+          child: Text(text, style: TextStyle(color: color, fontSize: 14)),
         ),
       ],
     );
+  }
+
+  /// "Hoje: 08:00 - 12:00, 14:00 - 18:00", or null when the company has no
+  /// opening hours registered.
+  String? _todayHours() {
+    final days = _companyDetail?.openingHours ?? [];
+
+    if (days.isEmpty) return null;
+
+    final intervals = days
+        .where((day) => day.dayWeek == _todayDayWeek())
+        .expand((day) => day.intervals)
+        .map((i) => '${_formatHour(i.startTime)} - ${_formatHour(i.endTime)}')
+        .join(', ');
+
+    return intervals.isEmpty ? 'Fechado hoje' : 'Hoje: $intervals';
   }
 
   Widget _buildRatingHeader(BuildContext context) {
@@ -639,6 +653,7 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
 
     if (_reviewSummary.total == 0) {
       return Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
             Icons.star_border,
@@ -692,66 +707,16 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
   }
 
   Widget _buildMainImage(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final imageUrl = (_companyDetail?.imageUrl ?? widget.company.imageUrl)
+        .trim();
 
-    final imageUrl = (_companyDetail?.imageUrl ?? '').trim();
-
-    return Container(
-      width: double.infinity,
-      height: 410,
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.darkSurface : AppColors.lightFill,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: Theme.of(context).colorScheme.outline.withOpacity(0.18),
-        ),
-      ),
-      child: imageUrl.isEmpty
-          ? _buildMainImagePlaceholder(context)
-          : Image.network(
-              imageUrl,
-              width: double.infinity,
-              height: 410,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) =>
-                  _buildMainImagePlaceholder(context),
-            ),
-    );
-  }
-
-  Widget _buildMainImagePlaceholder(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.image_outlined,
-            size: 72,
-            color: Theme.of(context).colorScheme.onSurface.withOpacity(0.45),
-          ),
-          const SizedBox(height: 14),
-          Text(
-            'Imagem do estabelecimento',
-            style: TextStyle(
-              color: Theme.of(
-                context,
-              ).colorScheme.onSurface.withOpacity(0.72),
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            _displayName,
-            style: TextStyle(
-              color: Theme.of(
-                context,
-              ).colorScheme.onSurface.withOpacity(0.52),
-              fontSize: 14,
-            ),
-          ),
-        ],
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(16),
+      child: CompanyCover(
+        imageUrl: imageUrl,
+        name: _displayName,
+        // Without a photo, a shorter band: the services matter more
+        height: imageUrl.isEmpty ? 160 : 340,
       ),
     );
   }
@@ -759,14 +724,11 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
   Widget _buildTabs(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    final tabs = [
-      (key: 'services', label: 'Serviços', enabled: true),
-      (key: 'professionals', label: 'Profissionais', enabled: true),
-      (key: 'loyalty', label: 'Fidelidade', enabled: false),
-      (key: 'products', label: 'Produtos', enabled: true),
-      (key: 'packages', label: 'Pacotes', enabled: false),
-      (key: 'subscriptions', label: 'Assinaturas', enabled: false),
-      (key: 'reviews', label: 'Avaliações', enabled: true),
+    const tabs = [
+      (key: 'services', label: 'Serviços'),
+      (key: 'professionals', label: 'Profissionais'),
+      (key: 'products', label: 'Produtos'),
+      (key: 'reviews', label: 'Avaliações'),
     ];
 
     return Column(
@@ -778,51 +740,36 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
           children: tabs.map((tab) {
             final selected = _selectedTab == tab.key;
 
-            final enabled = tab.enabled;
-
             return InkWell(
-              onTap: enabled
-                  ? () {
-                      _selectTab(tab.key);
-                    }
-                  : null,
+              onTap: () => _selectTab(tab.key),
               borderRadius: BorderRadius.circular(6),
-              child: Opacity(
-                opacity: enabled ? 1 : 0.45,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 2),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        tab.label,
-                        style: TextStyle(
-                          color: selected
-                              ? colorScheme.onSurface
-                              : colorScheme.onSurface.withOpacity(0.78),
-                          fontSize: 14,
-                          fontWeight: selected
-                              ? FontWeight.w700
-                              : FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Container(
-                        width: 48,
-                        height: 2,
-                        color: selected
-                            ? colorScheme.primary
-                            : Colors.transparent,
-                      ),
-                    ],
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(2, 6, 2, 12),
+                decoration: BoxDecoration(
+                  border: Border(
+                    bottom: BorderSide(
+                      color: selected
+                          ? colorScheme.primary
+                          : Colors.transparent,
+                      width: 3,
+                    ),
+                  ),
+                ),
+                child: Text(
+                  tab.label,
+                  style: TextStyle(
+                    color: selected
+                        ? colorScheme.primary
+                        : colorScheme.onSurfaceVariant,
+                    fontSize: 15,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
                   ),
                 ),
               ),
             );
           }).toList(),
         ),
-        const SizedBox(height: 14),
-        Divider(color: colorScheme.outline.withOpacity(0.22), height: 1),
+        Divider(color: colorScheme.outlineVariant, height: 1),
       ],
     );
   }
@@ -851,90 +798,69 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
     }
   }
 
-  Widget _buildComodidadesSection(BuildContext context) {
+  Widget _buildAmenitiesSection(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final amenities = _companyDetail?.amenities ?? [];
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Comodidades',
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurface,
-            fontSize: 18,
-            fontWeight: FontWeight.w700,
+    if (amenities.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 32),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Comodidades',
+            style: TextStyle(
+              color: colorScheme.onSurface,
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+            ),
           ),
-        ),
-
-        const SizedBox(height: 6),
-
-        Text(
-          'Comodidades disponíveis no estabelecimento',
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurface.withOpacity(0.62),
-            fontSize: 14,
-          ),
-        ),
-
-        const SizedBox(height: 18),
-
-        if (_loadingCompanyDetail)
-          const Center(child: CircularProgressIndicator())
-        else if (amenities.isEmpty)
-          const Text('Nenhuma comodidade informada.')
-        else
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final width = constraints.maxWidth;
-
-              final itemWidth = width >= 760
-                  ? (width - 36) / 4
-                  : width >= 480
-                  ? (width - 12) / 2
-                  : width;
-
-              return Wrap(
-                spacing: 12,
-                runSpacing: 12,
-                children: amenities.map((amenity) {
-                  return SizedBox(
-                    width: itemWidth,
-                    child: _AmenityCard(
-                      icon: _amenityIcon(amenity),
-                      label: _amenityLabel(amenity),
-                    ),
-                  );
-                }).toList(),
+          const SizedBox(height: 14),
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: amenities.map((amenity) {
+              return Chip(
+                avatar: Icon(
+                  _amenityIcon(amenity),
+                  size: 18,
+                  color: colorScheme.primary,
+                ),
+                label: Text(_amenityLabel(amenity)),
               );
-            },
+            }).toList(),
           ),
-      ],
+        ],
+      ),
     );
   }
 
   Widget _buildSidebar(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final detail = _companyDetail;
 
-    final colorScheme = Theme.of(context).colorScheme;
+    final hasPayments = (detail?.paymentMethods ?? []).isNotEmpty;
+    final hasSocial = _socialLinks(detail).isNotEmpty;
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.darkSurface : colorScheme.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: colorScheme.outline.withOpacity(0.18)),
-      ),
+    return SurfaceCard(
+      padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildLocationSection(context),
           _sidebarDivider(context),
           _buildOpeningHoursSection(context),
-          _sidebarDivider(context),
-          _buildPaymentSection(context),
-          _sidebarDivider(context),
-          _buildSocialSection(context),
+          if (hasPayments) ...[
+            _sidebarDivider(context),
+            _buildPaymentSection(context),
+          ],
+          if (hasSocial) ...[
+            _sidebarDivider(context),
+            _buildSocialSection(context),
+          ],
         ],
       ),
     );
@@ -1097,12 +1023,7 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
 
         const SizedBox(height: 16),
 
-        if (_loadingCompanyDetail)
-          const Text('Carregando...')
-        else if (payments.isEmpty)
-          const Text('Não informado')
-        else
-          Wrap(
+        Wrap(
             spacing: 10,
             runSpacing: 10,
             children: payments.map((payment) {
@@ -1113,102 +1034,64 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
     );
   }
 
-  Widget _buildSocialSection(BuildContext context) {
-    if (_loadingCompanyDetail) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Redes Sociais',
-            style: TextStyle(
-              color: Theme.of(context).colorScheme.onSurface,
-              fontSize: 16,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 16),
-          const Text('Carregando...'),
-        ],
-      );
-    }
+  List<_SocialLink> _socialLinks(PublicCompanyDetail? detail) {
+    if (detail == null) return const [];
 
-    final detail = _companyDetail;
-
-    if (detail == null) {
-      return const SizedBox.shrink();
-    }
-
-    final socialLinks = [
+    return [
       _SocialLink(
         tooltip: 'Instagram',
-        icon: Icons.camera_alt_outlined,
+        icon: FontAwesomeIcons.instagram,
         url: detail.instagramUrl,
       ),
       _SocialLink(
-        tooltip: 'Website',
-        icon: Icons.language,
+        tooltip: 'Site',
+        icon: FontAwesomeIcons.globe,
         url: detail.websiteUrl,
       ),
       _SocialLink(
         tooltip: 'Facebook',
-        icon: Icons.facebook_outlined,
+        icon: FontAwesomeIcons.facebookF,
         url: detail.facebookUrl,
       ),
       _SocialLink(
         tooltip: 'TikTok',
-        icon: Icons.music_note,
+        icon: FontAwesomeIcons.tiktok,
         url: detail.tiktokUrl,
       ),
     ].where((item) => item.url.trim().isNotEmpty).toList();
+  }
+
+  Widget _buildSocialSection(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Redes Sociais',
+          'Redes sociais',
           style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurface,
+            color: colorScheme.onSurface,
             fontSize: 16,
             fontWeight: FontWeight.w700,
           ),
         ),
-
-        const SizedBox(height: 16),
-
-        if (socialLinks.isEmpty)
-          Text(
-            'Nenhuma rede social informada.',
-            style: TextStyle(
-              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.60),
-            ),
-          )
-        else
-          Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            children: socialLinks.map((social) {
-              return Tooltip(
-                message: social.tooltip,
-                child: InkWell(
-                  onTap: () => _openExternalUrl(social.url),
-                  borderRadius: BorderRadius.circular(999),
-                  child: Container(
-                    width: 42,
-                    height: 42,
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).brightness == Brightness.dark
-                          ? AppColors.darkSurfaceElevated
-                          : Theme.of(
-                              context,
-                            ).colorScheme.surfaceContainerHighest,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(social.icon),
-                  ),
-                ),
-              );
-            }).toList(),
-          ),
+        const SizedBox(height: 14),
+        Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          children: _socialLinks(_companyDetail).map((social) {
+            return IconButton.filled(
+              tooltip: social.tooltip,
+              onPressed: () => _openExternalUrl(social.url),
+              style: IconButton.styleFrom(
+                fixedSize: const Size(42, 42),
+                backgroundColor: colorScheme.surfaceContainerHighest,
+                foregroundColor: colorScheme.onSurface,
+              ),
+              icon: FaIcon(social.icon, size: 18),
+            );
+          }).toList(),
+        ),
       ],
     );
   }
@@ -1224,49 +1107,9 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
   }
 }
 
-class _AmenityCard extends StatelessWidget {
-  final IconData icon;
-  final String label;
-
-  const _AmenityCard({required this.icon, required this.label});
-
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 14),
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.darkSurface : colorScheme.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colorScheme.outline.withOpacity(0.18)),
-      ),
-      child: Column(
-        children: [
-          Icon(icon, size: 28, color: colorScheme.onSurface.withOpacity(0.75)),
-
-          const SizedBox(height: 12),
-
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: colorScheme.onSurface.withOpacity(0.85),
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _SocialLink {
   final String tooltip;
-  final IconData icon;
+  final FaIconData icon;
   final String url;
 
   const _SocialLink({
