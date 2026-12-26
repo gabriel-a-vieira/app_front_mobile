@@ -1,3 +1,4 @@
+import 'package:app_front_mobile/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 /// Shared header for the "lookup" dialogs (city, state, ...): a title with
@@ -68,7 +69,7 @@ class LookupDialogShell extends StatelessWidget {
 
     return Dialog(
       insetPadding: const EdgeInsets.all(24),
-      backgroundColor: isDark ? const Color(0xFF15171D) : colorScheme.surface,
+      backgroundColor: isDark ? AppColors.darkSurface : colorScheme.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: maxWidth, maxHeight: maxHeight),

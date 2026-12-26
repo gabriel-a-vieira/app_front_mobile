@@ -1,4 +1,5 @@
 import 'package:app_front_mobile/services/google_auth_service.dart';
+import 'package:app_front_mobile/theme/auth_dialog_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
@@ -12,6 +13,10 @@ class GoogleAuthButton extends StatelessWidget {
     return SizedBox(
       height: 46,
       child: OutlinedButton(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AuthDialogColors.whiteText,
+          side: const BorderSide(color: AuthDialogColors.border),
+        ),
         onPressed: loading
             ? null
             : () {

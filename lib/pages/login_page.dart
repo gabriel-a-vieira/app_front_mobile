@@ -42,11 +42,11 @@ class _LoginPageState extends State<LoginPage> {
   static const Color _headerColor = AuthDialogColors.header;
   static const Color _borderColor = AuthDialogColors.border;
   static const Color _inputFillColor = AuthDialogColors.inputFill;
-  static const Color _primaryBlue = AuthDialogColors.primaryBlue;
+  static const Color _primaryColor = AuthDialogColors.primary;
   static const Color _whiteText = AuthDialogColors.whiteText;
   static const Color _mutedText = AuthDialogColors.mutedText;
   static const Color _hintText = AuthDialogColors.hintText;
-  static const Color _linkBlue = AuthDialogColors.linkBlue;
+  static const Color _linkColor = AuthDialogColors.link;
   static const Color _dangerRed = AuthDialogColors.dangerRed;
 
   @override
@@ -412,11 +412,11 @@ class _LoginPageState extends State<LoginPage> {
               child: Text(
                 l10n.forgotPassword,
                 style: const TextStyle(
-                  color: Color(0xFFD0D6E1),
+                  color: AuthDialogColors.softText,
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                   decoration: TextDecoration.underline,
-                  decorationColor: Color(0xFFD0D6E1),
+                  decorationColor: AuthDialogColors.softText,
                 ),
               ),
             ),
@@ -428,8 +428,8 @@ class _LoginPageState extends State<LoginPage> {
             child: FilledButton(
               onPressed: _loading ? null : _submit,
               style: FilledButton.styleFrom(
-                backgroundColor: _primaryBlue,
-                disabledBackgroundColor: AuthDialogColors.primaryBlueDisabled,
+                backgroundColor: _primaryColor,
+                disabledBackgroundColor: AuthDialogColors.primaryDisabled,
                 foregroundColor: _whiteText,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),
@@ -486,7 +486,7 @@ class _LoginPageState extends State<LoginPage> {
                 child: Text(
                   l10n.signUp,
                   style: const TextStyle(
-                    color: _linkBlue,
+                    color: _linkColor,
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                   ),
@@ -515,11 +515,11 @@ class _LoginPageState extends State<LoginPage> {
                 child: Text(
                   l10n.termsOfUse,
                   style: const TextStyle(
-                    color: Color(0xFFBFC7D3),
+                    color: AuthDialogColors.softText,
                     fontSize: 13,
                     fontWeight: FontWeight.w500,
                     decoration: TextDecoration.underline,
-                    decorationColor: Color(0xFFBFC7D3),
+                    decorationColor: AuthDialogColors.softText,
                   ),
                 ),
               ),
@@ -537,8 +537,8 @@ class _FieldLabel extends StatelessWidget {
 
   const _FieldLabel({required this.title, this.requiredField = false});
 
-  static const Color _whiteText = Color(0xFFF5F7FA);
-  static const Color _dangerRed = Color(0xFFFF5A5F);
+  static const Color _whiteText = AuthDialogColors.whiteText;
+  static const Color _dangerRed = AuthDialogColors.dangerRed;
 
   @override
   Widget build(BuildContext context) {
@@ -579,9 +579,9 @@ class _SocialButton extends StatelessWidget {
     required this.onTap,
   });
 
-  static const Color _socialButtonColor = Color(0xFF090B10);
-  static const Color _borderColor = Color(0xFF2A2F38);
-  static const Color _whiteText = Color(0xFFF5F7FA);
+  static const Color _socialButtonColor = AuthDialogColors.socialButton;
+  static const Color _borderColor = AuthDialogColors.border;
+  static const Color _whiteText = AuthDialogColors.whiteText;
 
   @override
   Widget build(BuildContext context) {
