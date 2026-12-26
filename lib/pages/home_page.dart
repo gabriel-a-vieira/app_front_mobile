@@ -1,18 +1,18 @@
-import 'package:app_front_mobile/services/company_service.dart';
+import 'package:schedule_app_front/services/company_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:app_front_mobile/pages/company_detail_page.dart';
-import 'package:app_front_mobile/storage/token_storage.dart';
-import 'package:app_front_mobile/utils/auth_gate.dart';
-import 'package:app_front_mobile/utils/auth_session.dart';
-import 'package:app_front_mobile/widgets/app_header.dart';
-import 'package:app_front_mobile/widgets/app_scaffold.dart';
+import 'package:schedule_app_front/pages/company_detail_page.dart';
+import 'package:schedule_app_front/storage/token_storage.dart';
+import 'package:schedule_app_front/utils/auth_gate.dart';
+import 'package:schedule_app_front/utils/auth_session.dart';
+import 'package:schedule_app_front/widgets/app_header.dart';
+import 'package:schedule_app_front/widgets/app_scaffold.dart';
 
 import '../l10n/app_localizations.dart';
 import '../locale_provider.dart';
-import 'package:app_front_mobile/config/api_config.dart';
-import 'package:app_front_mobile/utils/api_error_handler.dart';
-import 'package:app_front_mobile/theme/app_colors.dart';
+import 'package:schedule_app_front/config/api_config.dart';
+import 'package:schedule_app_front/utils/api_error_handler.dart';
+import 'package:schedule_app_front/theme/app_colors.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});

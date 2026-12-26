@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:app_front_mobile/config/api_client.dart';
-import 'package:app_front_mobile/utils/auth_session.dart';
-import 'package:app_front_mobile/widgets/app_header.dart';
+import 'package:schedule_app_front/config/api_client.dart';
+import 'package:schedule_app_front/utils/auth_session.dart';
+import 'package:schedule_app_front/widgets/app_header.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

@@ -1,5 +1,5 @@
-import 'package:app_front_mobile/services/google_auth_service.dart';
-import 'package:app_front_mobile/theme/auth_dialog_colors.dart';
+import 'package:schedule_app_front/services/google_auth_service.dart';
+import 'package:schedule_app_front/theme/auth_dialog_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 

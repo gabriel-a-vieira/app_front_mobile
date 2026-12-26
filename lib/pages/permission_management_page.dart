@@ -1,15 +1,15 @@
-import 'package:app_front_mobile/utils/responsive.dart';
-import 'package:app_front_mobile/widgets/common/adaptive_row.dart';
-import 'package:app_front_mobile/widgets/common/responsive_grid_row.dart';
-import 'package:app_front_mobile/config/api_config.dart';
-import 'package:app_front_mobile/pages/permission_form_page.dart';
-import 'package:app_front_mobile/services/permission_service.dart';
-import 'package:app_front_mobile/storage/token_storage.dart';
-import 'package:app_front_mobile/theme/app_colors.dart';
-import 'package:app_front_mobile/utils/api_error_handler.dart';
-import 'package:app_front_mobile/utils/app_message.dart';
-import 'package:app_front_mobile/widgets/common/async_list_section.dart';
-import 'package:app_front_mobile/widgets/app_scaffold.dart';
+import 'package:schedule_app_front/utils/responsive.dart';
+import 'package:schedule_app_front/widgets/common/adaptive_row.dart';
+import 'package:schedule_app_front/widgets/common/responsive_grid_row.dart';
+import 'package:schedule_app_front/config/api_config.dart';
+import 'package:schedule_app_front/pages/permission_form_page.dart';
+import 'package:schedule_app_front/services/permission_service.dart';
+import 'package:schedule_app_front/storage/token_storage.dart';
+import 'package:schedule_app_front/theme/app_colors.dart';
+import 'package:schedule_app_front/utils/api_error_handler.dart';
+import 'package:schedule_app_front/utils/app_message.dart';
+import 'package:schedule_app_front/widgets/common/async_list_section.dart';
+import 'package:schedule_app_front/widgets/app_scaffold.dart';
 import 'package:flutter/material.dart';
 
 /// COMPANY_ADMIN-only cadastro: which users of this company have a custom

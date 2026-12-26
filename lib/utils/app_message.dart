@@ -1,5 +1,5 @@
-import 'package:app_front_mobile/utils/api_error_handler.dart';
-import 'package:app_front_mobile/theme/app_colors.dart';
+import 'package:schedule_app_front/utils/api_error_handler.dart';
+import 'package:schedule_app_front/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class AppMessage {

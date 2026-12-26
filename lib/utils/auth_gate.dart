@@ -1,6 +1,6 @@
-import 'package:app_front_mobile/pages/login_page.dart';
-import 'package:app_front_mobile/pages/register_page.dart';
-import 'package:app_front_mobile/storage/token_storage.dart';
+import 'package:schedule_app_front/pages/login_page.dart';
+import 'package:schedule_app_front/pages/register_page.dart';
+import 'package:schedule_app_front/storage/token_storage.dart';
 import 'package:flutter/material.dart';
 
 class AuthGate {

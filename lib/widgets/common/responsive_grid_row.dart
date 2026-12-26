@@ -1,4 +1,4 @@
-import 'package:app_front_mobile/utils/responsive.dart';
+import 'package:schedule_app_front/utils/responsive.dart';
 import 'package:flutter/material.dart';
 
 /// One line of a management grid. On wide screens it is the usual table row;

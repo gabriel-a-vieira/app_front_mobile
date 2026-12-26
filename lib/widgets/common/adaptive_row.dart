@@ -1,4 +1,4 @@
-import 'package:app_front_mobile/utils/responsive.dart';
+import 'package:schedule_app_front/utils/responsive.dart';
 import 'package:flutter/material.dart';
 
 /// A [Row] that stacks its children on phones: page title + action buttons,

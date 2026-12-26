@@ -1,11 +1,11 @@
-import 'package:app_front_mobile/services/company_lookup_service.dart';
-import 'package:app_front_mobile/services/product_service.dart';
-import 'package:app_front_mobile/storage/token_storage.dart';
-import 'package:app_front_mobile/utils/app_message.dart';
-import 'package:app_front_mobile/widgets/company_lookup_modal.dart';
-import 'package:app_front_mobile/widgets/app_scaffold.dart';
+import 'package:schedule_app_front/services/company_lookup_service.dart';
+import 'package:schedule_app_front/services/product_service.dart';
+import 'package:schedule_app_front/storage/token_storage.dart';
+import 'package:schedule_app_front/utils/app_message.dart';
+import 'package:schedule_app_front/widgets/company_lookup_modal.dart';
+import 'package:schedule_app_front/widgets/app_scaffold.dart';
 import 'package:flutter/material.dart';
-import 'package:app_front_mobile/config/api_config.dart';
+import 'package:schedule_app_front/config/api_config.dart';
 
 class ProductFormPage extends StatefulWidget {
   final String currentUserRole;

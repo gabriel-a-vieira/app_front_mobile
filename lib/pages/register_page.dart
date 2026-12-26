@@ -1,17 +1,17 @@
-import 'package:app_front_mobile/widgets/common/brand_logo.dart';
+import 'package:schedule_app_front/widgets/common/brand_logo.dart';
 import 'dart:async';
 
-import 'package:app_front_mobile/services/auth_service.dart';
-import 'package:app_front_mobile/services/google_auth_service.dart';
-import 'package:app_front_mobile/utils/app_message.dart';
-import 'package:app_front_mobile/widgets/google_auth_button.dart';
-import 'package:app_front_mobile/theme/auth_dialog_colors.dart';
+import 'package:schedule_app_front/services/auth_service.dart';
+import 'package:schedule_app_front/services/google_auth_service.dart';
+import 'package:schedule_app_front/utils/app_message.dart';
+import 'package:schedule_app_front/widgets/google_auth_button.dart';
+import 'package:schedule_app_front/theme/auth_dialog_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../l10n/app_localizations.dart';
-import 'package:app_front_mobile/config/api_config.dart';
-import 'package:app_front_mobile/theme/app_colors.dart';
+import 'package:schedule_app_front/config/api_config.dart';
+import 'package:schedule_app_front/theme/app_colors.dart';
 
 class RegisterPage extends StatefulWidget {
   final VoidCallback? onLoginTap;

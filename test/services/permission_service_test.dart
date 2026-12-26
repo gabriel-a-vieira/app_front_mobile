@@ -1,5 +1,5 @@
-import 'package:app_front_mobile/models/system_module.dart';
-import 'package:app_front_mobile/services/permission_service.dart';
+import 'package:schedule_app_front/models/system_module.dart';
+import 'package:schedule_app_front/services/permission_service.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';

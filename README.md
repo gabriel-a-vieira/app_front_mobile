@@ -1,4 +1,4 @@
-# app_front_mobile
+# schedule_app_front
 
 A new Flutter project.
 

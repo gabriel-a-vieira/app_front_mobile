@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:app_front_mobile/config/api_client.dart';
+import 'package:schedule_app_front/config/api_client.dart';
 
 class ServiceOfferingService {
   ServiceOfferingService({Dio? dio, required this.baseUrl})

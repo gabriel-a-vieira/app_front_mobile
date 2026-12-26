@@ -1,6 +1,6 @@
-import 'package:app_front_mobile/pages/client_form_page.dart';
-import 'package:app_front_mobile/services/city_service.dart';
-import 'package:app_front_mobile/services/state_service.dart';
+import 'package:schedule_app_front/pages/client_form_page.dart';
+import 'package:schedule_app_front/services/city_service.dart';
+import 'package:schedule_app_front/services/state_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

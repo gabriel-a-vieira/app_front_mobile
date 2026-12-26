@@ -1,4 +1,4 @@
-import 'package:app_front_mobile/services/company_service.dart';
+import 'package:schedule_app_front/services/company_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Covers the cityId round-trip the company form depends on: the admin

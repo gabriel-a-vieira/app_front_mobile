@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:app_front_mobile/config/api_client.dart';
-import 'package:app_front_mobile/models/system_module.dart';
+import 'package:schedule_app_front/config/api_client.dart';
+import 'package:schedule_app_front/models/system_module.dart';
 
 class ModulePermission {
   final bool canCreate;

@@ -1,4 +1,4 @@
-import 'package:app_front_mobile/widgets/service_booking_modal.dart';
+import 'package:schedule_app_front/widgets/service_booking_modal.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Covers the pure date/payload/filter helpers extracted from

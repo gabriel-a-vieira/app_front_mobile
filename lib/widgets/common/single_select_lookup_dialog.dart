@@ -1,7 +1,7 @@
-import 'package:app_front_mobile/widgets/common/responsive_grid_row.dart';
-import 'package:app_front_mobile/utils/responsive.dart';
+import 'package:schedule_app_front/widgets/common/responsive_grid_row.dart';
+import 'package:schedule_app_front/utils/responsive.dart';
 import 'package:flutter/material.dart';
-import 'package:app_front_mobile/theme/app_colors.dart';
+import 'package:schedule_app_front/theme/app_colors.dart';
 
 /// One column of a [SingleSelectLookupDialog]'s table: a header label and
 /// how to render that column for a given row.

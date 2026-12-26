@@ -1,6 +1,6 @@
-import 'package:app_front_mobile/config/api_config.dart';
-import 'package:app_front_mobile/storage/token_storage.dart';
-import 'package:app_front_mobile/utils/auth_session.dart';
+import 'package:schedule_app_front/config/api_config.dart';
+import 'package:schedule_app_front/storage/token_storage.dart';
+import 'package:schedule_app_front/utils/auth_session.dart';
 import 'package:dio/dio.dart';
 
 /// Shared, authenticated [Dio] client.

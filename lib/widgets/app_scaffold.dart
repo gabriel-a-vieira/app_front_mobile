@@ -1,5 +1,5 @@
-import 'package:app_front_mobile/widgets/app_footer.dart';
-import 'package:app_front_mobile/widgets/app_header.dart';
+import 'package:schedule_app_front/widgets/app_footer.dart';
+import 'package:schedule_app_front/widgets/app_header.dart';
 import 'package:flutter/material.dart';
 
 /// Standard page shell: the shared [AppHeader] as the app bar, the page's own

@@ -1,5 +1,5 @@
-import 'package:app_front_mobile/models/system_module.dart';
-import 'package:app_front_mobile/services/permission_service.dart';
+import 'package:schedule_app_front/models/system_module.dart';
+import 'package:schedule_app_front/services/permission_service.dart';
 
 /// Caches the logged-in user's effective permission matrix (see
 /// PermissionService.findMyPermissions), refreshed by HomePage alongside the

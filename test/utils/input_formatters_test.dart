@@ -1,4 +1,4 @@
-import 'package:app_front_mobile/utils/input_formatters.dart';
+import 'package:schedule_app_front/utils/input_formatters.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 

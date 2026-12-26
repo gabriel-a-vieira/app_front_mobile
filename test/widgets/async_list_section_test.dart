@@ -1,4 +1,4 @@
-import 'package:app_front_mobile/widgets/common/async_list_section.dart';
+import 'package:schedule_app_front/widgets/common/async_list_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
