@@ -1,3 +1,4 @@
+import 'package:app_front_mobile/utils/responsive.dart';
 import 'package:app_front_mobile/widgets/common/brand_logo.dart';
 import 'package:app_front_mobile/models/system_module.dart';
 import 'package:app_front_mobile/pages/appointment_management_page.dart';
@@ -30,6 +31,20 @@ import '../theme_notifier.dart';
 /// Which top-nav item (if any) reflects the page currently on screen, so
 /// [AppHeader] can highlight it and skip re-navigating when already there.
 enum AppHeaderRoute { home, myAppointments, none }
+
+class _AdminEntry {
+  final String label;
+  final IconData icon;
+  final VoidCallback open;
+  final bool dividerAfter;
+
+  const _AdminEntry(
+    this.label,
+    this.icon,
+    this.open, {
+    this.dividerAfter = false,
+  });
+}
 
 class _LanguageOption {
   final Locale locale;
@@ -231,9 +246,8 @@ class _AppHeaderState extends State<AppHeader> {
   Future<void> _openScheduleBlockManagementPage() async {
     await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => ScheduleBlockManagementPage(
-          currentUserRole: _loggedUserRole ?? '',
-        ),
+        builder: (_) =>
+            ScheduleBlockManagementPage(currentUserRole: _loggedUserRole ?? ''),
       ),
     );
   }
@@ -321,6 +335,181 @@ class _AppHeaderState extends State<AppHeader> {
     );
   }
 
+  /// Management modules this user may open, shared by the desktop "ADMIN"
+  /// dropdown and the phone menu.
+  List<_AdminEntry> get _adminEntries {
+    bool canList(SystemModule module) =>
+        UserPermissions.can(module, CrudAction.list);
+
+    if (!_canSeeAdminMenu) return const [];
+
+    return [
+      if (_isMasterAdmin)
+        _AdminEntry(
+          'Empresas',
+          Icons.storefront_outlined,
+          _openCompanyManagementPage,
+          dividerAfter: true,
+        ),
+      // Permissoes e por empresa: so o COMPANY_ADMIN da propria empresa
+      // gerencia -- MASTER_ADMIN ja tem bypass total em tudo.
+      if (_isCompanyAdmin)
+        _AdminEntry(
+          'Permissoes',
+          Icons.lock_outline,
+          _openPermissionManagementPage,
+        ),
+      if (canList(SystemModule.user))
+        _AdminEntry(
+          'Usuarios',
+          Icons.manage_accounts_outlined,
+          _openUserManagementPage,
+        ),
+      if (canList(SystemModule.product))
+        _AdminEntry(
+          'Produtos',
+          Icons.inventory_2_outlined,
+          _openProductManagementPage,
+        ),
+      if (canList(SystemModule.professional))
+        _AdminEntry(
+          'Profissionais',
+          Icons.badge_outlined,
+          _openProfessionalManagementPage,
+        ),
+      if (canList(SystemModule.client))
+        _AdminEntry(
+          'Clientes',
+          Icons.people_outline,
+          _openClientManagementPage,
+        ),
+      if (canList(SystemModule.appointment))
+        _AdminEntry(
+          'Agendamentos',
+          Icons.event_note_outlined,
+          _openAppointmentManagementPage,
+        ),
+      if (canList(SystemModule.availability)) ...[
+        _AdminEntry(
+          'Disponibilidade',
+          Icons.schedule_outlined,
+          _openAvailabilityManagementPage,
+        ),
+        _AdminEntry(
+          'Bloqueios de agenda',
+          Icons.event_busy_outlined,
+          _openScheduleBlockManagementPage,
+        ),
+      ],
+      if (canList(SystemModule.serviceOffering))
+        _AdminEntry(
+          'Servicos',
+          Icons.design_services_outlined,
+          _openServiceOfferingManagementPage,
+        ),
+    ];
+  }
+
+  void _toggleTheme() {
+    Provider.of<ThemeNotifier>(context, listen: false).toggleTheme();
+  }
+
+  /// Phone version of the top nav: everything that doesn't fit next to the
+  /// logo, in a sheet. It closes first and only then runs the chosen action,
+  /// so the page being opened never sits under the sheet.
+  Future<void> _openCompactMenu() async {
+    final l10n = AppLocalizations.of(context);
+    final localeProvider = Provider.of<LocaleProvider>(context, listen: false);
+
+    final action = await showModalBottomSheet<VoidCallback>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (sheetContext) {
+        final colorScheme = Theme.of(sheetContext).colorScheme;
+
+        Widget item(
+          String label,
+          Widget leading,
+          VoidCallback onTap, {
+          bool selected = false,
+        }) {
+          return ListTile(
+            leading: leading,
+            title: Text(label),
+            selected: selected,
+            onTap: () => Navigator.of(sheetContext).pop(onTap),
+          );
+        }
+
+        final adminEntries = _adminEntries;
+
+        return SingleChildScrollView(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              item(
+                l10n.navHome,
+                const Icon(Icons.home_outlined),
+                _goToHome,
+                selected: widget.currentRoute == AppHeaderRoute.home,
+              ),
+              item(
+                l10n.navMyAppointments,
+                const Icon(Icons.calendar_month_outlined),
+                _openMyAppointmentsPage,
+                selected: widget.currentRoute == AppHeaderRoute.myAppointments,
+              ),
+              if (adminEntries.isNotEmpty) ...[
+                const Divider(),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                  child: Text(
+                    'ADMIN',
+                    style: TextStyle(
+                      color: colorScheme.primary,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                for (final entry in adminEntries)
+                  item(entry.label, Icon(entry.icon), entry.open),
+              ],
+              const Divider(),
+              item(
+                'Tema claro/escuro',
+                const Icon(Icons.brightness_6),
+                _toggleTheme,
+              ),
+              for (final option in _languageOptions)
+                item(
+                  option.fullLabel,
+                  CountryFlag.fromCountryCode(
+                    option.countryCode,
+                    theme: const ImageTheme(
+                      width: 24,
+                      height: 18,
+                      shape: RoundedRectangle(4),
+                    ),
+                  ),
+                  () => localeProvider.setLocale(option.locale),
+                  selected: option.locale == localeProvider.locale,
+                ),
+            ],
+          ),
+        );
+      },
+    );
+
+    if (!mounted) return;
+
+    action?.call();
+  }
+
   Widget _buildAdminMenu(BuildContext context) {
     if (!_canSeeAdminMenu) {
       return const SizedBox.shrink();
@@ -328,131 +517,16 @@ class _AppHeaderState extends State<AppHeader> {
 
     final colorScheme = Theme.of(context).colorScheme;
 
-    return PopupMenuButton<String>(
+    return PopupMenuButton<_AdminEntry>(
       tooltip: 'Admin',
       offset: const Offset(0, 36),
-      onSelected: (value) {
-        if (value == 'companies') {
-          _openCompanyManagementPage();
-          return;
-        }
-
-        if (value == 'permissions') {
-          _openPermissionManagementPage();
-          return;
-        }
-
-        if (value == 'users') {
-          _openUserManagementPage();
-          return;
-        }
-
-        if (value == 'professionals') {
-          _openProfessionalManagementPage();
-          return;
-        }
-
-        if (value == 'clients') {
-          _openClientManagementPage();
-          return;
-        }
-
-        if (value == 'services') {
-          _openServiceOfferingManagementPage();
-          return;
-        }
-
-        if (value == 'availability') {
-          _openAvailabilityManagementPage();
-          return;
-        }
-
-        if (value == 'schedule-blocks') {
-          _openScheduleBlockManagementPage();
-          return;
-        }
-
-        if (value == 'appointment') {
-          _openAppointmentManagementPage();
-          return;
-        }
-
-        if (value == 'products') {
-          _openProductManagementPage();
-          return;
-        }
-
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Funcionalidade ainda nao implementada'),
-          ),
-        );
-      },
+      onSelected: (entry) => entry.open(),
       itemBuilder: (context) {
         return [
-          if (_isMasterAdmin) ...[
-            const PopupMenuItem<String>(
-              value: 'companies',
-              child: Text('Empresas'),
-            ),
-            const PopupMenuDivider(),
+          for (final entry in _adminEntries) ...[
+            PopupMenuItem<_AdminEntry>(value: entry, child: Text(entry.label)),
+            if (entry.dividerAfter) const PopupMenuDivider(),
           ],
-          // Permissoes e por empresa: so o COMPANY_ADMIN da propria empresa
-          // gerencia -- MASTER_ADMIN ja tem bypass total em tudo.
-          if (_isCompanyAdmin)
-            const PopupMenuItem<String>(
-              value: 'permissions',
-              child: Text('Permissoes'),
-            ),
-          if (UserPermissions.can(SystemModule.user, CrudAction.list))
-            const PopupMenuItem<String>(
-              value: 'users',
-              child: Text('Usuarios'),
-            ),
-          if (UserPermissions.can(SystemModule.product, CrudAction.list))
-            const PopupMenuItem<String>(
-              value: 'products',
-              child: Row(
-                children: [
-                  Icon(Icons.inventory_2_outlined, size: 18),
-                  SizedBox(width: 10),
-                  Text('Produtos'),
-                ],
-              ),
-            ),
-          if (UserPermissions.can(SystemModule.professional, CrudAction.list))
-            const PopupMenuItem<String>(
-              value: 'professionals',
-              child: Text('Profissionais'),
-            ),
-          if (UserPermissions.can(SystemModule.client, CrudAction.list))
-            const PopupMenuItem<String>(
-              value: 'clients',
-              child: Text('Clientes'),
-            ),
-          if (UserPermissions.can(SystemModule.appointment, CrudAction.list))
-            const PopupMenuItem<String>(
-              value: 'appointment',
-              child: Text('Agendamentos'),
-            ),
-          if (UserPermissions.can(SystemModule.availability, CrudAction.list))
-            const PopupMenuItem<String>(
-              value: 'availability',
-              child: Text('Disponibilidade'),
-            ),
-          if (UserPermissions.can(SystemModule.availability, CrudAction.list))
-            const PopupMenuItem<String>(
-              value: 'schedule-blocks',
-              child: Text('Bloqueios de agenda'),
-            ),
-          if (UserPermissions.can(
-            SystemModule.serviceOffering,
-            CrudAction.list,
-          ))
-            const PopupMenuItem<String>(
-              value: 'services',
-              child: Text('Servicos'),
-            ),
         ];
       },
       child: Padding(
@@ -636,7 +710,7 @@ class _AppHeaderState extends State<AppHeader> {
     return AppLocalizations.of(context).logout;
   }
 
-  Widget _buildUserButton(BuildContext context) {
+  Widget _buildUserButton(BuildContext context, {bool showName = true}) {
     final l10n = AppLocalizations.of(context);
 
     final theme = Theme.of(context);
@@ -657,15 +731,18 @@ class _AppHeaderState extends State<AppHeader> {
               size: 20,
             ),
           ),
-          const SizedBox(width: 6),
-          Text(
-            label,
-            style: TextStyle(
-              color: theme.appBarTheme.foregroundColor ?? colorScheme.onSurface,
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
+          if (showName) ...[
+            const SizedBox(width: 6),
+            Text(
+              label,
+              style: TextStyle(
+                color:
+                    theme.appBarTheme.foregroundColor ?? colorScheme.onSurface,
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+              ),
             ),
-          ),
+          ],
         ],
       ),
     );
@@ -727,6 +804,23 @@ class _AppHeaderState extends State<AppHeader> {
 
   @override
   Widget build(BuildContext context) {
+    if (isCompactHeader(context)) {
+      return AppBar(
+        toolbarHeight: 62,
+        titleSpacing: Navigator.of(context).canPop() ? 0 : 20,
+        title: InkWell(onTap: _goToHome, child: const BrandLogo(height: 30)),
+        actions: [
+          _buildUserButton(context, showName: !_isLoggedIn),
+          IconButton(
+            tooltip: 'Menu',
+            icon: const Icon(Icons.menu),
+            onPressed: _openCompactMenu,
+          ),
+          const SizedBox(width: 8),
+        ],
+      );
+    }
+
     return AppBar(
       toolbarHeight: 62,
       titleSpacing: 28,
@@ -752,13 +846,7 @@ class _AppHeaderState extends State<AppHeader> {
       actions: [
         IconButton(
           icon: const Icon(Icons.brightness_6),
-          onPressed: () {
-            final themeNotifier = Provider.of<ThemeNotifier>(
-              context,
-              listen: false,
-            );
-            themeNotifier.toggleTheme();
-          },
+          onPressed: _toggleTheme,
         ),
         _buildLanguageSelector(context),
         _buildUserButton(context),

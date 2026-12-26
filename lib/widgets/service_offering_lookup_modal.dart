@@ -1,3 +1,5 @@
+import 'package:app_front_mobile/widgets/common/responsive_grid_row.dart';
+import 'package:app_front_mobile/utils/responsive.dart';
 import 'package:app_front_mobile/services/service_offering_lookup_service.dart';
 import 'package:flutter/material.dart';
 import 'package:app_front_mobile/theme/app_colors.dart';
@@ -158,59 +160,81 @@ class _ServiceOfferingLookupModalState
                       ),
                       child: Column(
                         children: [
-                          Container(
-                            height: 46,
-                            padding: const EdgeInsets.symmetric(horizontal: 14),
-                            child: const Row(
-                              children: [
-                                SizedBox(width: 42),
-                                Expanded(flex: 3, child: Text('Servico')),
-                                Expanded(flex: 2, child: Text('Duracao')),
-                                Expanded(flex: 2, child: Text('Preco')),
-                              ],
-                            ),
-                          ),
-
-                          ..._services.map((service) {
-                            final selected = _selected.containsKey(service.id);
-
-                            return Container(
-                              height: 52,
+                          if (!isCompactScreen(context))
+                            Container(
+                              height: 46,
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 14,
                               ),
-                              child: Row(
+                              child: const Row(
                                 children: [
-                                  SizedBox(
-                                    width: 42,
-                                    child: Checkbox(
-                                      value: selected,
-                                      onChanged: (value) {
-                                        setState(() {
-                                          if (value == true) {
-                                            _selected[service.id] = service;
-                                          } else {
-                                            _selected.remove(service.id);
-                                          }
-                                        });
-                                      },
-                                    ),
-                                  ),
-                                  Expanded(flex: 3, child: Text(service.name)),
-                                  Expanded(
-                                    flex: 2,
-                                    child: Text(
-                                      '${service.durationMinutes} min',
-                                    ),
-                                  ),
-                                  Expanded(
-                                    flex: 2,
-                                    child: Text(_price(service.price)),
-                                  ),
+                                  SizedBox(width: 42),
+                                  Expanded(flex: 3, child: Text('Servico')),
+                                  Expanded(flex: 2, child: Text('Duracao')),
+                                  Expanded(flex: 2, child: Text('Preco')),
                                 ],
                               ),
-                            );
-                          }),
+                            ),
+
+                          Expanded(
+                            child: ListView(
+                              children: [
+                                ..._services.map((service) {
+                                  final selected = _selected.containsKey(
+                                    service.id,
+                                  );
+
+                                  return Container(
+                                    height: ResponsiveGridRow.height(
+                                      context,
+                                      52,
+                                    ),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 14,
+                                    ),
+                                    child: ResponsiveGridRow(
+                                      leading: SizedBox(
+                                        width: 42,
+                                        child: Checkbox(
+                                          value: selected,
+                                          onChanged: (value) {
+                                            setState(() {
+                                              if (value == true) {
+                                                _selected[service.id] = service;
+                                              } else {
+                                                _selected.remove(service.id);
+                                              }
+                                            });
+                                          },
+                                        ),
+                                      ),
+                                      labels: const [
+                                        'Servico',
+                                        'Duracao',
+                                        'Preco',
+                                      ],
+                                      cells: [
+                                        Expanded(
+                                          flex: 3,
+                                          child: Text(service.name),
+                                        ),
+                                        Expanded(
+                                          flex: 2,
+                                          child: Text(
+                                            '${service.durationMinutes} min',
+                                          ),
+                                        ),
+                                        Expanded(
+                                          flex: 2,
+                                          child: Text(_price(service.price)),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                }),
+                              ],
+                            ),
+                          ),
                         ],
                       ),
                     ),

@@ -1,3 +1,5 @@
+import 'package:app_front_mobile/widgets/common/adaptive_row.dart';
+import 'package:app_front_mobile/widgets/common/responsive_grid_row.dart';
 import 'package:app_front_mobile/pages/company_form_page.dart';
 import 'package:app_front_mobile/services/company_service.dart';
 import 'package:app_front_mobile/storage/token_storage.dart';
@@ -294,7 +296,10 @@ class _CompanyManagementPageState extends State<CompanyManagementPage> {
                         value: selectedType,
                         decoration: const InputDecoration(labelText: 'Tipo'),
                         items: [
-                          const DropdownMenuItem(value: '', child: Text('Todos')),
+                          const DropdownMenuItem(
+                            value: '',
+                            child: Text('Todos'),
+                          ),
                           ..._types.map(
                             (type) => DropdownMenuItem(
                               value: type.code,
@@ -314,7 +319,10 @@ class _CompanyManagementPageState extends State<CompanyManagementPage> {
                         decoration: const InputDecoration(labelText: 'Status'),
                         items: const [
                           DropdownMenuItem(value: '', child: Text('Todos')),
-                          DropdownMenuItem(value: 'ACTIVE', child: Text('Ativa')),
+                          DropdownMenuItem(
+                            value: 'ACTIVE',
+                            child: Text('Ativa'),
+                          ),
                           DropdownMenuItem(
                             value: 'INACTIVE',
                             child: Text('Inativa'),
@@ -352,7 +360,10 @@ class _CompanyManagementPageState extends State<CompanyManagementPage> {
                 FilledButton(
                   onPressed: () {
                     Navigator.of(context).pop(
-                      _CompanyFilters(type: selectedType, status: selectedStatus),
+                      _CompanyFilters(
+                        type: selectedType,
+                        status: selectedStatus,
+                      ),
                     );
                   },
                   child: const Text('Aplicar'),
@@ -471,8 +482,9 @@ class _CompanyManagementPageState extends State<CompanyManagementPage> {
   Widget _buildHeader() {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Row(
+    return AdaptiveRow(
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 16,
       children: [
         Expanded(
           child: Column(
@@ -497,7 +509,6 @@ class _CompanyManagementPageState extends State<CompanyManagementPage> {
             ],
           ),
         ),
-        const SizedBox(width: 16),
         Wrap(
           spacing: 10,
           runSpacing: 10,
@@ -592,28 +603,28 @@ class _CompanyManagementPageState extends State<CompanyManagementPage> {
           bottom: BorderSide(color: colorScheme.outline.withOpacity(0.18)),
         ),
       ),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 42,
-            child: Checkbox(
-              tristate: true,
-              value: partiallySelected ? null : allSelected,
-              onChanged: _companies.isEmpty
-                  ? null
-                  : (value) {
-                      setState(() {
-                        if (value == true) {
-                          _selectedIds
-                            ..clear()
-                            ..addAll(_companies.map((item) => item.id));
-                        } else {
-                          _selectedIds.clear();
-                        }
-                      });
-                    },
-            ),
+      child: ResponsiveGridHeader(
+        selectAll: SizedBox(
+          width: 42,
+          child: Checkbox(
+            tristate: true,
+            value: partiallySelected ? null : allSelected,
+            onChanged: _companies.isEmpty
+                ? null
+                : (value) {
+                    setState(() {
+                      if (value == true) {
+                        _selectedIds
+                          ..clear()
+                          ..addAll(_companies.map((item) => item.id));
+                      } else {
+                        _selectedIds.clear();
+                      }
+                    });
+                  },
           ),
+        ),
+        cells: [
           _buildHeaderCell('Nome', flex: 3),
           _buildHeaderCell('CNPJ', flex: 2),
           _buildHeaderCell('Tipo', flex: 2),
@@ -639,7 +650,7 @@ class _CompanyManagementPageState extends State<CompanyManagementPage> {
         });
       },
       child: Container(
-        height: 58,
+        height: ResponsiveGridRow.height(context, 58),
         padding: const EdgeInsets.symmetric(horizontal: 14),
         decoration: BoxDecoration(
           color: selected ? colorScheme.primary.withOpacity(0.08) : null,
@@ -647,25 +658,28 @@ class _CompanyManagementPageState extends State<CompanyManagementPage> {
             bottom: BorderSide(color: colorScheme.outline.withOpacity(0.12)),
           ),
         ),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 42,
-              child: Checkbox(
-                value: selected,
-                onChanged: (value) {
-                  setState(() {
-                    if (value == true) {
-                      _selectedIds.add(company.id);
-                    } else {
-                      _selectedIds.remove(company.id);
-                    }
-                  });
-                },
-              ),
+        child: ResponsiveGridRow(
+          leading: SizedBox(
+            width: 42,
+            child: Checkbox(
+              value: selected,
+              onChanged: (value) {
+                setState(() {
+                  if (value == true) {
+                    _selectedIds.add(company.id);
+                  } else {
+                    _selectedIds.remove(company.id);
+                  }
+                });
+              },
             ),
+          ),
+          labels: ['Nome', 'CNPJ', 'Tipo', 'Cidade/UF', 'Status'],
+          cells: [
             _buildBodyCell(
-              company.tradeName.isNotEmpty ? company.tradeName : company.legalName,
+              company.tradeName.isNotEmpty
+                  ? company.tradeName
+                  : company.legalName,
               flex: 3,
             ),
             _buildBodyCell(company.cnpj, flex: 2),
@@ -710,7 +724,7 @@ class _CompanyManagementPageState extends State<CompanyManagementPage> {
     );
   }
 
-  Widget _buildBodyCell(String value, {required int flex}) {
+  Expanded _buildBodyCell(String value, {required int flex}) {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Expanded(

@@ -1,3 +1,6 @@
+import 'package:app_front_mobile/utils/responsive.dart';
+import 'package:app_front_mobile/widgets/common/adaptive_row.dart';
+import 'package:app_front_mobile/widgets/common/responsive_grid_row.dart';
 import 'package:app_front_mobile/config/api_config.dart';
 import 'package:app_front_mobile/models/system_module.dart';
 import 'package:app_front_mobile/pages/user_form_page.dart';
@@ -303,8 +306,9 @@ class _UserManagementPageState extends State<UserManagementPage> {
   Widget _buildHeader() {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Row(
+    return AdaptiveRow(
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 16,
       children: [
         Expanded(
           child: Column(
@@ -329,7 +333,6 @@ class _UserManagementPageState extends State<UserManagementPage> {
             ],
           ),
         ),
-        const SizedBox(width: 16),
         Wrap(
           spacing: 10,
           runSpacing: 10,
@@ -410,7 +413,8 @@ class _UserManagementPageState extends State<UserManagementPage> {
     final colorScheme = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    final allSelected = _users.isNotEmpty && _selectedIds.length == _users.length;
+    final allSelected =
+        _users.isNotEmpty && _selectedIds.length == _users.length;
     final partiallySelected =
         _selectedIds.isNotEmpty && _selectedIds.length < _users.length;
 
@@ -425,28 +429,28 @@ class _UserManagementPageState extends State<UserManagementPage> {
           bottom: BorderSide(color: colorScheme.outline.withOpacity(0.18)),
         ),
       ),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 42,
-            child: Checkbox(
-              tristate: true,
-              value: partiallySelected ? null : allSelected,
-              onChanged: _users.isEmpty
-                  ? null
-                  : (value) {
-                      setState(() {
-                        if (value == true) {
-                          _selectedIds
-                            ..clear()
-                            ..addAll(_users.map((item) => item.id));
-                        } else {
-                          _selectedIds.clear();
-                        }
-                      });
-                    },
-            ),
+      child: ResponsiveGridHeader(
+        selectAll: SizedBox(
+          width: 42,
+          child: Checkbox(
+            tristate: true,
+            value: partiallySelected ? null : allSelected,
+            onChanged: _users.isEmpty
+                ? null
+                : (value) {
+                    setState(() {
+                      if (value == true) {
+                        _selectedIds
+                          ..clear()
+                          ..addAll(_users.map((item) => item.id));
+                      } else {
+                        _selectedIds.clear();
+                      }
+                    });
+                  },
           ),
+        ),
+        cells: [
           _buildHeaderCell('Nome', flex: 3),
           _buildHeaderCell('Email', flex: 3),
           _buildHeaderCell('Funcao', flex: 2),
@@ -470,7 +474,7 @@ class _UserManagementPageState extends State<UserManagementPage> {
         });
       },
       child: Container(
-        height: 58,
+        height: ResponsiveGridRow.height(context, 58),
         padding: const EdgeInsets.symmetric(horizontal: 14),
         decoration: BoxDecoration(
           color: selected ? colorScheme.primary.withOpacity(0.08) : null,
@@ -478,23 +482,24 @@ class _UserManagementPageState extends State<UserManagementPage> {
             bottom: BorderSide(color: colorScheme.outline.withOpacity(0.12)),
           ),
         ),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 42,
-              child: Checkbox(
-                value: selected,
-                onChanged: (value) {
-                  setState(() {
-                    if (value == true) {
-                      _selectedIds.add(user.id);
-                    } else {
-                      _selectedIds.remove(user.id);
-                    }
-                  });
-                },
-              ),
+        child: ResponsiveGridRow(
+          leading: SizedBox(
+            width: 42,
+            child: Checkbox(
+              value: selected,
+              onChanged: (value) {
+                setState(() {
+                  if (value == true) {
+                    _selectedIds.add(user.id);
+                  } else {
+                    _selectedIds.remove(user.id);
+                  }
+                });
+              },
             ),
+          ),
+          labels: ['Nome', 'Email', 'Funcao'],
+          cells: [
             _buildBodyCell(user.name, flex: 3),
             _buildBodyCell(user.email, flex: 3),
             _buildBodyCell(_roleLabel(user.role), flex: 2),
@@ -521,7 +526,7 @@ class _UserManagementPageState extends State<UserManagementPage> {
     );
   }
 
-  Widget _buildBodyCell(String value, {required int flex}) {
+  Expanded _buildBodyCell(String value, {required int flex}) {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Expanded(
@@ -529,7 +534,7 @@ class _UserManagementPageState extends State<UserManagementPage> {
       child: Text(
         value.isEmpty ? '-' : value,
         overflow: TextOverflow.ellipsis,
-        maxLines: 1,
+        maxLines: isCompactScreen(context) ? 2 : 1,
         style: TextStyle(
           color: colorScheme.onSurface,
           fontSize: 13,

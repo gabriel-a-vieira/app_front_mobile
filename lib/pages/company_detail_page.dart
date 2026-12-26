@@ -1,3 +1,4 @@
+import 'package:app_front_mobile/utils/responsive.dart';
 import 'package:app_front_mobile/services/company_service.dart';
 import 'package:app_front_mobile/services/public_company_service.dart';
 import 'package:app_front_mobile/services/company_review_service.dart';
@@ -527,7 +528,27 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
   Widget _buildHeader(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Row(
+    final compact = isCompactScreen(context);
+
+    final scheduleButton = SizedBox(
+      height: 42,
+      width: compact ? double.infinity : null,
+      child: ElevatedButton(
+        onPressed: _openMainSchedule,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: colorScheme.primary,
+          foregroundColor: colorScheme.onPrimary,
+          padding: const EdgeInsets.symmetric(horizontal: 18),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+        ),
+        child: const Text('Agendar agora'),
+      ),
+    );
+
+    final header = Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ClipOval(
@@ -552,9 +573,7 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
                   ),
           ),
         ),
-
         const SizedBox(width: 14),
-
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -575,9 +594,7 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
             ],
           ),
         ),
-
         const SizedBox(width: 16),
-
         InkWell(
           onTap: _toggleFavorite,
           borderRadius: BorderRadius.circular(999),
@@ -596,29 +613,14 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
             ),
           ),
         ),
-
-        const SizedBox(width: 12),
-
-        SizedBox(
-          height: 42,
-          child: ElevatedButton(
-            onPressed: _openMainSchedule,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: colorScheme.primary,
-              foregroundColor: colorScheme.onPrimary,
-              padding: const EdgeInsets.symmetric(horizontal: 18),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-              textStyle: const TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            child: const Text('Agendar agora'),
-          ),
-        ),
+        if (!compact) ...[const SizedBox(width: 12), scheduleButton],
       ],
+    );
+
+    if (!compact) return header;
+
+    return Column(
+      children: [header, const SizedBox(height: 16), scheduleButton],
     );
   }
 
@@ -667,7 +669,11 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.star, color: Theme.of(context).colorScheme.rating, size: 18),
+            Icon(
+              Icons.star,
+              color: Theme.of(context).colorScheme.rating,
+              size: 18,
+            ),
             const SizedBox(width: 6),
             Text(
               _reviewSummary.average.toStringAsFixed(1),
@@ -734,9 +740,7 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
           Text(
             'Imagem do estabelecimento',
             style: TextStyle(
-              color: Theme.of(
-                context,
-              ).colorScheme.onSurface.withOpacity(0.72),
+              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.72),
               fontSize: 16,
               fontWeight: FontWeight.w600,
             ),
@@ -745,9 +749,7 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
           Text(
             _displayName,
             style: TextStyle(
-              color: Theme.of(
-                context,
-              ).colorScheme.onSurface.withOpacity(0.52),
+              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.52),
               fontSize: 14,
             ),
           ),
@@ -1040,7 +1042,9 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
                               vertical: 3,
                             ),
                             decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.success.withOpacity(0.14),
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.success.withOpacity(0.14),
                               borderRadius: BorderRadius.circular(999),
                             ),
                             child: Text(

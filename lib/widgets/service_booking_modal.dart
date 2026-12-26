@@ -1,3 +1,4 @@
+import 'package:app_front_mobile/utils/responsive.dart';
 import 'package:app_front_mobile/services/customer_appointment_service.dart';
 import 'package:app_front_mobile/services/public_company_service.dart';
 import 'package:app_front_mobile/storage/token_storage.dart';
@@ -407,42 +408,41 @@ class _ServiceBookingModalState extends State<ServiceBookingModal> {
 
               const SizedBox(height: 20),
 
-              Row(
-                children: [
-                  ChoiceChip(
-                    label: const Text('Todos'),
-                    selected: _period == 'ALL',
-                    onSelected: (_) {
-                      setState(() {
-                        _period = 'ALL';
-                      });
-                    },
-                  ),
-
-                  const SizedBox(width: 8),
-
-                  ChoiceChip(
-                    label: const Text('Manhã'),
-                    selected: _period == 'MORNING',
-                    onSelected: (_) {
-                      setState(() {
-                        _period = 'MORNING';
-                      });
-                    },
-                  ),
-
-                  const SizedBox(width: 8),
-
-                  ChoiceChip(
-                    label: const Text('Tarde'),
-                    selected: _period == 'AFTERNOON',
-                    onSelected: (_) {
-                      setState(() {
-                        _period = 'AFTERNOON';
-                      });
-                    },
-                  ),
-                ],
+              SizedBox(
+                width: double.infinity,
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    ChoiceChip(
+                      label: const Text('Todos'),
+                      selected: _period == 'ALL',
+                      onSelected: (_) {
+                        setState(() {
+                          _period = 'ALL';
+                        });
+                      },
+                    ),
+                    ChoiceChip(
+                      label: const Text('Manhã'),
+                      selected: _period == 'MORNING',
+                      onSelected: (_) {
+                        setState(() {
+                          _period = 'MORNING';
+                        });
+                      },
+                    ),
+                    ChoiceChip(
+                      label: const Text('Tarde'),
+                      selected: _period == 'AFTERNOON',
+                      onSelected: (_) {
+                        setState(() {
+                          _period = 'AFTERNOON';
+                        });
+                      },
+                    ),
+                  ],
+                ),
               ),
 
               const SizedBox(height: 14),
@@ -453,19 +453,23 @@ class _ServiceBookingModalState extends State<ServiceBookingModal> {
                     : _visibleSlots.isEmpty
                     ? const Center(child: Text('Nenhum horário disponível'))
                     : GridView.builder(
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 4,
-                              childAspectRatio: 2.2,
-                              crossAxisSpacing: 10,
-                              mainAxisSpacing: 10,
-                            ),
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: isCompactScreen(context) ? 3 : 4,
+                          childAspectRatio: 2.2,
+                          crossAxisSpacing: 10,
+                          mainAxisSpacing: 10,
+                        ),
                         itemCount: _visibleSlots.length,
                         itemBuilder: (context, index) {
                           final slot = _visibleSlots[index];
 
                           return OutlinedButton(
                             onPressed: () => _selectSlot(slot),
+                            style: isCompactScreen(context)
+                                ? OutlinedButton.styleFrom(
+                                    padding: EdgeInsets.zero,
+                                  )
+                                : null,
                             child: Text(slot),
                           );
                         },

@@ -1,3 +1,4 @@
+import 'package:app_front_mobile/utils/responsive.dart';
 import 'package:app_front_mobile/services/public_company_service.dart';
 import 'package:flutter/material.dart';
 import 'package:app_front_mobile/config/api_config.dart';
@@ -59,6 +60,16 @@ class _CompanyServicesTabState extends State<CompanyServicesTab> {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final compact = isCompactScreen(context);
+
+    Widget price(PublicCompanyServiceOption service) => Text(
+      _price(service.price),
+      style: TextStyle(
+        color: colorScheme.primary,
+        fontSize: 14,
+        fontWeight: FontWeight.w700,
+      ),
+    );
 
     if (_loading) {
       return const SizedBox(
@@ -143,22 +154,18 @@ class _CompanyServicesTabState extends State<CompanyServicesTab> {
                         ),
                       ],
                     ),
+                    if (compact) ...[const SizedBox(height: 7), price(service)],
                   ],
                 ),
               ),
 
-              const SizedBox(width: 16),
-
-              Text(
-                _price(service.price),
-                style: TextStyle(
-                  color: colorScheme.primary,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-
-              const SizedBox(width: 18),
+              if (compact)
+                const SizedBox(width: 12)
+              else ...[
+                const SizedBox(width: 16),
+                price(service),
+                const SizedBox(width: 18),
+              ],
 
               SizedBox(
                 height: 38,

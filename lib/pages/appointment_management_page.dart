@@ -1,3 +1,6 @@
+import 'package:app_front_mobile/widgets/common/adaptive_row.dart';
+import 'package:app_front_mobile/widgets/common/responsive_grid_row.dart';
+import 'package:app_front_mobile/utils/responsive.dart';
 import 'package:app_front_mobile/pages/appointment_form_page.dart';
 import 'package:app_front_mobile/services/appointment_service.dart';
 import 'package:app_front_mobile/services/company_lookup_service.dart';
@@ -490,7 +493,7 @@ class _AppointmentManagementPageState extends State<AppointmentManagementPage> {
     return DateTime.tryParse(value);
   }
 
-  Widget _cell(String value, {required int flex}) {
+  Expanded _cell(String value, {required int flex}) {
     return Expanded(
       flex: flex,
       child: Text(
@@ -515,23 +518,24 @@ class _AppointmentManagementPageState extends State<AppointmentManagementPage> {
       ),
       child: Column(
         children: [
-          Container(
-            height: 52,
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            color: isDark
-                ? AppColors.darkSurfaceElevated
-                : colorScheme.surfaceContainerHighest,
-            child: const Row(
-              children: [
-                SizedBox(width: 42),
-                Expanded(flex: 3, child: Text('Cliente')),
-                Expanded(flex: 3, child: Text('Profissional')),
-                Expanded(flex: 3, child: Text('Servicos')),
-                Expanded(flex: 2, child: Text('Data/Hora')),
-                Expanded(flex: 2, child: Text('Status')),
-              ],
+          if (!isCompactScreen(context))
+            Container(
+              height: 52,
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              color: isDark
+                  ? AppColors.darkSurfaceElevated
+                  : colorScheme.surfaceContainerHighest,
+              child: const Row(
+                children: [
+                  SizedBox(width: 42),
+                  Expanded(flex: 3, child: Text('Cliente')),
+                  Expanded(flex: 3, child: Text('Profissional')),
+                  Expanded(flex: 3, child: Text('Servicos')),
+                  Expanded(flex: 2, child: Text('Data/Hora')),
+                  Expanded(flex: 2, child: Text('Status')),
+                ],
+              ),
             ),
-          ),
 
           if (_appointments.isEmpty)
             const SizedBox(
@@ -553,7 +557,7 @@ class _AppointmentManagementPageState extends State<AppointmentManagementPage> {
                   });
                 },
                 child: Container(
-                  height: 62,
+                  height: ResponsiveGridRow.height(context, 62),
                   padding: const EdgeInsets.symmetric(horizontal: 14),
                   decoration: BoxDecoration(
                     color: selected
@@ -565,23 +569,30 @@ class _AppointmentManagementPageState extends State<AppointmentManagementPage> {
                       ),
                     ),
                   ),
-                  child: Row(
-                    children: [
-                      SizedBox(
-                        width: 42,
-                        child: Checkbox(
-                          value: selected,
-                          onChanged: (value) {
-                            setState(() {
-                              if (value == true) {
-                                _selectedIds.add(item.id);
-                              } else {
-                                _selectedIds.remove(item.id);
-                              }
-                            });
-                          },
-                        ),
+                  child: ResponsiveGridRow(
+                    leading: SizedBox(
+                      width: 42,
+                      child: Checkbox(
+                        value: selected,
+                        onChanged: (value) {
+                          setState(() {
+                            if (value == true) {
+                              _selectedIds.add(item.id);
+                            } else {
+                              _selectedIds.remove(item.id);
+                            }
+                          });
+                        },
                       ),
+                    ),
+                    labels: [
+                      'Cliente',
+                      'Profissional',
+                      'Servicos',
+                      'Data/Hora',
+                      'Status',
+                    ],
+                    cells: [
                       _cell(item.clientName, flex: 3),
                       _cell(item.professionalName, flex: 3),
                       _cell(_servicesLabel(item), flex: 3),
@@ -610,7 +621,7 @@ class _AppointmentManagementPageState extends State<AppointmentManagementPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
+                AdaptiveRow(
                   children: [
                     Expanded(
                       child: Text(
@@ -622,11 +633,13 @@ class _AppointmentManagementPageState extends State<AppointmentManagementPage> {
                         ),
                       ),
                     ),
-
                     Wrap(
                       spacing: 10,
                       children: [
-                        if (UserPermissions.can(SystemModule.appointment, CrudAction.create))
+                        if (UserPermissions.can(
+                          SystemModule.appointment,
+                          CrudAction.create,
+                        ))
                           FilledButton.icon(
                             onPressed: _create,
                             icon: const Icon(Icons.add),
@@ -637,7 +650,10 @@ class _AppointmentManagementPageState extends State<AppointmentManagementPage> {
                               ),
                             ),
                           ),
-                        if (UserPermissions.can(SystemModule.appointment, CrudAction.update))
+                        if (UserPermissions.can(
+                          SystemModule.appointment,
+                          CrudAction.update,
+                        ))
                           FilledButton.icon(
                             onPressed: _edit,
                             icon: const Icon(Icons.edit_outlined),
@@ -648,7 +664,10 @@ class _AppointmentManagementPageState extends State<AppointmentManagementPage> {
                               ),
                             ),
                           ),
-                        if (UserPermissions.can(SystemModule.appointment, CrudAction.delete))
+                        if (UserPermissions.can(
+                          SystemModule.appointment,
+                          CrudAction.delete,
+                        ))
                           FilledButton.icon(
                             onPressed: _cancel,
                             style: FilledButton.styleFrom(

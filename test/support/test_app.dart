@@ -44,11 +44,18 @@ Widget testApp(Widget home) {
 /// 1180-1200), not the framework's default 800x600 test surface, which is
 /// too narrow for the title Row and overflows. Call this before pumping any
 /// full page wrapped in [testApp].
-Future<void> useDesktopTestSurface(WidgetTester tester) async {
+Future<void> useDesktopTestSurface(WidgetTester tester) =>
+    _useTestSurface(tester, const Size(1400, 900));
+
+/// A small phone (the narrowest width the app supports).
+Future<void> usePhoneTestSurface(WidgetTester tester) =>
+    _useTestSurface(tester, const Size(360, 740));
+
+Future<void> _useTestSurface(WidgetTester tester, Size size) async {
   final originalSize = tester.view.physicalSize;
   final originalDpr = tester.view.devicePixelRatio;
 
-  tester.view.physicalSize = const Size(1400, 900);
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
 
   addTearDown(() {

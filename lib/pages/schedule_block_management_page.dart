@@ -1,3 +1,6 @@
+import 'package:app_front_mobile/widgets/common/adaptive_row.dart';
+import 'package:app_front_mobile/widgets/common/responsive_grid_row.dart';
+import 'package:app_front_mobile/utils/responsive.dart';
 import 'package:app_front_mobile/config/api_config.dart';
 import 'package:app_front_mobile/models/system_module.dart';
 import 'package:app_front_mobile/pages/schedule_block_form_page.dart';
@@ -242,8 +245,9 @@ class _ScheduleBlockManagementPageState
   Widget _buildHeader() {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Row(
+    return AdaptiveRow(
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 16,
       children: [
         Expanded(
           child: Column(
@@ -267,7 +271,6 @@ class _ScheduleBlockManagementPageState
             ],
           ),
         ),
-        const SizedBox(width: 16),
         Wrap(
           spacing: 10,
           runSpacing: 10,
@@ -308,7 +311,8 @@ class _ScheduleBlockManagementPageState
   }
 
   Widget _buildSearch() {
-    return Row(
+    return AdaptiveRow(
+      spacing: 14,
       children: [
         Expanded(
           child: TextField(
@@ -326,7 +330,6 @@ class _ScheduleBlockManagementPageState
             ),
           ),
         ),
-        const SizedBox(width: 14),
         FilterChip(
           label: const Text('Mostrar passados'),
           selected: _includePast,
@@ -339,13 +342,15 @@ class _ScheduleBlockManagementPageState
     );
   }
 
-  Widget _cell(String text, {required int flex, bool header = false}) {
+  Expanded _cell(String text, {required int flex, bool header = false}) {
     return Expanded(
       flex: flex,
       child: Padding(
         padding: const EdgeInsets.only(right: 8),
         child: Text(
           text.isEmpty ? '-' : text,
+          // The full period has to be readable on the phone card.
+          maxLines: isCompactScreen(context) ? 2 : 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
             fontSize: 13,
@@ -370,23 +375,24 @@ class _ScheduleBlockManagementPageState
       ),
       child: Column(
         children: [
-          Container(
-            height: 54,
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            color: isDark
-                ? AppColors.darkSurfaceElevated
-                : colorScheme.surfaceContainerHighest,
-            child: Row(
-              children: [
-                const SizedBox(width: 42),
-                if (widget.isMasterAdmin)
-                  _cell('Empresa', flex: 3, header: true),
-                _cell('Profissional', flex: 3, header: true),
-                _cell('Período', flex: 4, header: true),
-                _cell('Motivo', flex: 3, header: true),
-              ],
+          if (!isCompactScreen(context))
+            Container(
+              height: 54,
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              color: isDark
+                  ? AppColors.darkSurfaceElevated
+                  : colorScheme.surfaceContainerHighest,
+              child: Row(
+                children: [
+                  const SizedBox(width: 42),
+                  if (widget.isMasterAdmin)
+                    _cell('Empresa', flex: 3, header: true),
+                  _cell('Profissional', flex: 3, header: true),
+                  _cell('Período', flex: 4, header: true),
+                  _cell('Motivo', flex: 3, header: true),
+                ],
+              ),
             ),
-          ),
           if (_blocks.isEmpty)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 64),
@@ -406,7 +412,7 @@ class _ScheduleBlockManagementPageState
     return InkWell(
       onTap: () => _toggle(block.id),
       child: Container(
-        height: 58,
+        height: ResponsiveGridRow.height(context, 58),
         padding: const EdgeInsets.symmetric(horizontal: 14),
         decoration: BoxDecoration(
           color: selected ? colorScheme.primary.withValues(alpha: 0.08) : null,
@@ -414,15 +420,21 @@ class _ScheduleBlockManagementPageState
             top: BorderSide(color: colorScheme.outline.withValues(alpha: 0.12)),
           ),
         ),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 42,
-              child: Checkbox(
-                value: selected,
-                onChanged: (_) => _toggle(block.id),
-              ),
+        child: ResponsiveGridRow(
+          leading: SizedBox(
+            width: 42,
+            child: Checkbox(
+              value: selected,
+              onChanged: (_) => _toggle(block.id),
             ),
+          ),
+          labels: [
+            if (widget.isMasterAdmin) 'Empresa',
+            'Profissional',
+            'Período',
+            'Motivo',
+          ],
+          cells: [
             if (widget.isMasterAdmin) _cell(block.companyName, flex: 3),
             _cell(
               block.isWholeCompany ? 'Empresa inteira' : block.professionalName,

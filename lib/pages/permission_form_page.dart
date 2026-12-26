@@ -1,3 +1,4 @@
+import 'package:app_front_mobile/utils/responsive.dart';
 import 'package:app_front_mobile/config/api_config.dart';
 import 'package:app_front_mobile/models/system_module.dart';
 import 'package:app_front_mobile/services/permission_service.dart';
@@ -269,6 +270,11 @@ class _PermissionFormPageState extends State<PermissionFormPage> {
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: DataTable(
+            columnSpacing: isCompactScreen(context) ? 2 : null,
+            horizontalMargin: isCompactScreen(context) ? 10 : null,
+            headingTextStyle: isCompactScreen(context)
+                ? Theme.of(context).textTheme.labelMedium
+                : null,
             columns: const [
               DataColumn(label: Text('Modulo')),
               DataColumn(label: Text('Inserir')),
@@ -368,7 +374,9 @@ class _PermissionFormPageState extends State<PermissionFormPage> {
                     ),
                   )
                 : Text(
-                    widget.isEditing ? 'Salvar alteracoes' : 'Cadastrar permissoes',
+                    widget.isEditing
+                        ? 'Salvar alteracoes'
+                        : 'Cadastrar permissoes',
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
           ),

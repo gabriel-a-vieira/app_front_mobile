@@ -1,3 +1,6 @@
+import 'package:app_front_mobile/utils/responsive.dart';
+import 'package:app_front_mobile/widgets/common/adaptive_row.dart';
+import 'package:app_front_mobile/widgets/common/responsive_grid_row.dart';
 import 'package:app_front_mobile/config/api_config.dart';
 import 'package:app_front_mobile/pages/permission_form_page.dart';
 import 'package:app_front_mobile/services/permission_service.dart';
@@ -161,9 +164,7 @@ class _PermissionManagementPageState extends State<PermissionManagementPage> {
     final profile = _profiles.firstWhere((item) => item.userId == userId);
 
     final updated = await Navigator.of(context).push<bool>(
-      MaterialPageRoute(
-        builder: (_) => PermissionFormPage(profile: profile),
-      ),
+      MaterialPageRoute(builder: (_) => PermissionFormPage(profile: profile)),
     );
 
     if (!mounted) return;
@@ -297,8 +298,9 @@ class _PermissionManagementPageState extends State<PermissionManagementPage> {
   Widget _buildHeader() {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Row(
+    return AdaptiveRow(
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 16,
       children: [
         Expanded(
           child: Column(
@@ -323,7 +325,6 @@ class _PermissionManagementPageState extends State<PermissionManagementPage> {
             ],
           ),
         ),
-        const SizedBox(width: 16),
         Wrap(
           spacing: 10,
           runSpacing: 10,
@@ -417,28 +418,28 @@ class _PermissionManagementPageState extends State<PermissionManagementPage> {
           bottom: BorderSide(color: colorScheme.outline.withOpacity(0.18)),
         ),
       ),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 42,
-            child: Checkbox(
-              tristate: true,
-              value: partiallySelected ? null : allSelected,
-              onChanged: _profiles.isEmpty
-                  ? null
-                  : (value) {
-                      setState(() {
-                        if (value == true) {
-                          _selectedIds
-                            ..clear()
-                            ..addAll(_profiles.map((item) => item.userId));
-                        } else {
-                          _selectedIds.clear();
-                        }
-                      });
-                    },
-            ),
+      child: ResponsiveGridHeader(
+        selectAll: SizedBox(
+          width: 42,
+          child: Checkbox(
+            tristate: true,
+            value: partiallySelected ? null : allSelected,
+            onChanged: _profiles.isEmpty
+                ? null
+                : (value) {
+                    setState(() {
+                      if (value == true) {
+                        _selectedIds
+                          ..clear()
+                          ..addAll(_profiles.map((item) => item.userId));
+                      } else {
+                        _selectedIds.clear();
+                      }
+                    });
+                  },
           ),
+        ),
+        cells: [
           _buildHeaderCell('Nome', flex: 3),
           _buildHeaderCell('Email', flex: 3),
           _buildHeaderCell('Funcao', flex: 2),
@@ -462,7 +463,7 @@ class _PermissionManagementPageState extends State<PermissionManagementPage> {
         });
       },
       child: Container(
-        height: 58,
+        height: ResponsiveGridRow.height(context, 58),
         padding: const EdgeInsets.symmetric(horizontal: 14),
         decoration: BoxDecoration(
           color: selected ? colorScheme.primary.withOpacity(0.08) : null,
@@ -470,23 +471,24 @@ class _PermissionManagementPageState extends State<PermissionManagementPage> {
             bottom: BorderSide(color: colorScheme.outline.withOpacity(0.12)),
           ),
         ),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 42,
-              child: Checkbox(
-                value: selected,
-                onChanged: (value) {
-                  setState(() {
-                    if (value == true) {
-                      _selectedIds.add(profile.userId);
-                    } else {
-                      _selectedIds.remove(profile.userId);
-                    }
-                  });
-                },
-              ),
+        child: ResponsiveGridRow(
+          leading: SizedBox(
+            width: 42,
+            child: Checkbox(
+              value: selected,
+              onChanged: (value) {
+                setState(() {
+                  if (value == true) {
+                    _selectedIds.add(profile.userId);
+                  } else {
+                    _selectedIds.remove(profile.userId);
+                  }
+                });
+              },
             ),
+          ),
+          labels: ['Nome', 'Email', 'Funcao'],
+          cells: [
             _buildBodyCell(profile.name, flex: 3),
             _buildBodyCell(profile.email, flex: 3),
             _buildBodyCell(_roleLabel(profile.role), flex: 2),
@@ -513,7 +515,7 @@ class _PermissionManagementPageState extends State<PermissionManagementPage> {
     );
   }
 
-  Widget _buildBodyCell(String value, {required int flex}) {
+  Expanded _buildBodyCell(String value, {required int flex}) {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Expanded(
@@ -521,7 +523,7 @@ class _PermissionManagementPageState extends State<PermissionManagementPage> {
       child: Text(
         value.isEmpty ? '-' : value,
         overflow: TextOverflow.ellipsis,
-        maxLines: 1,
+        maxLines: isCompactScreen(context) ? 2 : 1,
         style: TextStyle(
           color: colorScheme.onSurface,
           fontSize: 13,

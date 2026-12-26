@@ -1,3 +1,6 @@
+import 'package:app_front_mobile/widgets/common/adaptive_row.dart';
+import 'package:app_front_mobile/widgets/common/responsive_grid_row.dart';
+import 'package:app_front_mobile/utils/responsive.dart';
 import 'package:app_front_mobile/pages/availability_form_page.dart';
 import 'package:app_front_mobile/services/availability_service.dart';
 import 'package:app_front_mobile/services/company_lookup_service.dart';
@@ -269,7 +272,11 @@ class _AvailabilityManagementPageState
     } catch (e) {
       if (!mounted) return;
 
-      AppMessage.apiError(context, e, fallback: 'Erro ao excluir disponibilidade.');
+      AppMessage.apiError(
+        context,
+        e,
+        fallback: 'Erro ao excluir disponibilidade.',
+      );
     }
   }
 
@@ -587,7 +594,7 @@ class _AvailabilityManagementPageState
     );
   }
 
-  Widget _buildBodyCell(String text, {required int flex}) {
+  Expanded _buildBodyCell(String text, {required int flex}) {
     return Expanded(
       flex: flex,
       child: Text(
@@ -612,23 +619,24 @@ class _AvailabilityManagementPageState
       ),
       child: Column(
         children: [
-          Container(
-            height: 54,
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            color: isDark
-                ? AppColors.darkSurfaceElevated
-                : colorScheme.surfaceContainerHighest,
-            child: Row(
-              children: [
-                const SizedBox(width: 42),
-                _buildHeaderCell('Profissional', flex: 3),
-                _buildHeaderCell('Dia', flex: 2),
-                _buildHeaderCell('Inicio', flex: 2),
-                _buildHeaderCell('Fim', flex: 2),
-                _buildHeaderCell('Duracao', flex: 2),
-              ],
+          if (!isCompactScreen(context))
+            Container(
+              height: 54,
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              color: isDark
+                  ? AppColors.darkSurfaceElevated
+                  : colorScheme.surfaceContainerHighest,
+              child: Row(
+                children: [
+                  const SizedBox(width: 42),
+                  _buildHeaderCell('Profissional', flex: 3),
+                  _buildHeaderCell('Dia', flex: 2),
+                  _buildHeaderCell('Inicio', flex: 2),
+                  _buildHeaderCell('Fim', flex: 2),
+                  _buildHeaderCell('Duracao', flex: 2),
+                ],
+              ),
             ),
-          ),
           if (_availabilities.isEmpty)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 64),
@@ -649,7 +657,7 @@ class _AvailabilityManagementPageState
                   });
                 },
                 child: Container(
-                  height: 58,
+                  height: ResponsiveGridRow.height(context, 58),
                   padding: const EdgeInsets.symmetric(horizontal: 14),
                   decoration: BoxDecoration(
                     color: selected
@@ -661,23 +669,24 @@ class _AvailabilityManagementPageState
                       ),
                     ),
                   ),
-                  child: Row(
-                    children: [
-                      SizedBox(
-                        width: 42,
-                        child: Checkbox(
-                          value: selected,
-                          onChanged: (value) {
-                            setState(() {
-                              if (value == true) {
-                                _selectedIds.add(availability.id);
-                              } else {
-                                _selectedIds.remove(availability.id);
-                              }
-                            });
-                          },
-                        ),
+                  child: ResponsiveGridRow(
+                    leading: SizedBox(
+                      width: 42,
+                      child: Checkbox(
+                        value: selected,
+                        onChanged: (value) {
+                          setState(() {
+                            if (value == true) {
+                              _selectedIds.add(availability.id);
+                            } else {
+                              _selectedIds.remove(availability.id);
+                            }
+                          });
+                        },
                       ),
+                    ),
+                    labels: ['Profissional', 'Dia', 'Inicio', 'Fim', 'Duracao'],
+                    cells: [
                       _buildBodyCell(availability.professionalName, flex: 3),
                       _buildBodyCell(_dayLabel(availability.dayWeek), flex: 2),
                       _buildBodyCell(
@@ -709,7 +718,7 @@ class _AvailabilityManagementPageState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
+                AdaptiveRow(
                   children: [
                     Expanded(
                       child: Column(
@@ -736,7 +745,10 @@ class _AvailabilityManagementPageState
                     Wrap(
                       spacing: 10,
                       children: [
-                        if (UserPermissions.can(SystemModule.availability, CrudAction.create))
+                        if (UserPermissions.can(
+                          SystemModule.availability,
+                          CrudAction.create,
+                        ))
                           FilledButton.icon(
                             onPressed: _openCreatePage,
                             icon: const Icon(Icons.add),
@@ -747,7 +759,10 @@ class _AvailabilityManagementPageState
                               ),
                             ),
                           ),
-                        if (UserPermissions.can(SystemModule.availability, CrudAction.update))
+                        if (UserPermissions.can(
+                          SystemModule.availability,
+                          CrudAction.update,
+                        ))
                           FilledButton.icon(
                             onPressed: _openEditPage,
                             icon: const Icon(Icons.edit_outlined),
@@ -758,7 +773,10 @@ class _AvailabilityManagementPageState
                               ),
                             ),
                           ),
-                        if (UserPermissions.can(SystemModule.availability, CrudAction.delete))
+                        if (UserPermissions.can(
+                          SystemModule.availability,
+                          CrudAction.delete,
+                        ))
                           FilledButton.icon(
                             onPressed: _deleteSelected,
                             style: FilledButton.styleFrom(
