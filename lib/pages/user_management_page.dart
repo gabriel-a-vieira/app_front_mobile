@@ -1,3 +1,4 @@
+import 'package:app_front_mobile/utils/responsive.dart';
 import 'package:app_front_mobile/widgets/common/adaptive_row.dart';
 import 'package:app_front_mobile/widgets/common/responsive_grid_row.dart';
 import 'package:app_front_mobile/config/api_config.dart';
@@ -533,7 +534,7 @@ class _UserManagementPageState extends State<UserManagementPage> {
       child: Text(
         value.isEmpty ? '-' : value,
         overflow: TextOverflow.ellipsis,
-        maxLines: 1,
+        maxLines: isCompactScreen(context) ? 2 : 1,
         style: TextStyle(
           color: colorScheme.onSurface,
           fontSize: 13,
