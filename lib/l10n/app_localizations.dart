@@ -317,7 +317,7 @@ abstract class AppLocalizations {
   /// No description provided for @loginRequiredForAppointments.
   ///
   /// In pt, this message translates to:
-  /// **'Você precisa estar logado para visualizar seus agendamentos.'**
+  /// **'Voce precisa estar logado para visualizar seus agendamentos.'**
   String get loginRequiredForAppointments;
 
   /// No description provided for @findABusinessHint.
@@ -359,7 +359,7 @@ abstract class AppLocalizations {
   /// No description provided for @navHome.
   ///
   /// In pt, this message translates to:
-  /// **'Início'**
+  /// **'Inicio'**
   String get navHome;
 
   /// No description provided for @navSearch.
@@ -377,19 +377,13 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeMessage.
   ///
   /// In pt, this message translates to:
-  /// **'Agende seu próximo horário'**
+  /// **'Seja bem vindo(a)'**
   String get welcomeMessage;
-
-  /// No description provided for @welcomeSubtitle.
-  ///
-  /// In pt, this message translates to:
-  /// **'Encontre um estabelecimento, escolha o serviço e reserve em poucos cliques.'**
-  String get welcomeSubtitle;
 
   /// No description provided for @nearbyBusinesses.
   ///
   /// In pt, this message translates to:
-  /// **'Estabelecimentos'**
+  /// **'Empresas proximas'**
   String get nearbyBusinesses;
 
   /// No description provided for @forgotPasswordEmailStep.

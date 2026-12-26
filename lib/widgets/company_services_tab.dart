@@ -1,5 +1,4 @@
 import 'package:app_front_mobile/services/public_company_service.dart';
-import 'package:app_front_mobile/widgets/common/surface_card.dart';
 import 'package:flutter/material.dart';
 import 'package:app_front_mobile/config/api_config.dart';
 
@@ -77,85 +76,98 @@ class _CompanyServicesTabState extends State<CompanyServicesTab> {
 
     return Column(
       children: _services.map((service) {
-        return Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: SurfaceCard(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        service.name,
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-
-                      if (service.description.isNotEmpty) ...[
-                        const SizedBox(height: 5),
-                        Text(
-                          service.description,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: colorScheme.onSurface.withOpacity(0.62),
-                            fontSize: 13,
-                          ),
-                        ),
-                      ],
-
-                      const SizedBox(height: 7),
-
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.schedule,
-                            size: 15,
-                            color: colorScheme.onSurfaceVariant,
-                          ),
-                          const SizedBox(width: 5),
-                          Text(
-                            '${service.durationMinutes} min',
-                            style: TextStyle(
-                              color: colorScheme.onSurfaceVariant,
-                              fontSize: 13,
-                            ),
-                          ),
-                          const SizedBox(width: 14),
-                          Text(
-                            _price(service.price),
-                            style: TextStyle(
-                              color: colorScheme.onSurface,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
+        return Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 4),
+          decoration: BoxDecoration(
+            border: Border(
+              bottom: BorderSide(color: colorScheme.outline.withOpacity(0.18)),
+            ),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                width: 46,
+                height: 46,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: colorScheme.primary.withOpacity(0.12),
                 ),
+                child: Icon(
+                  Icons.design_services_outlined,
+                  color: colorScheme.primary,
+                ),
+              ),
 
-                const SizedBox(width: 16),
+              const SizedBox(width: 14),
 
-                SizedBox(
-                  height: 38,
-                  child: FilledButton(
-                    onPressed: () => widget.onSchedule(service),
-                    style: FilledButton.styleFrom(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      service.name,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
-                    child: const Text('Agendar'),
-                  ),
+
+                    if (service.description.isNotEmpty) ...[
+                      const SizedBox(height: 5),
+                      Text(
+                        service.description,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: colorScheme.onSurface.withOpacity(0.62),
+                          fontSize: 13,
+                        ),
+                      ),
+                    ],
+
+                    const SizedBox(height: 7),
+
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.schedule,
+                          size: 15,
+                          color: colorScheme.onSurface.withOpacity(0.65),
+                        ),
+                        const SizedBox(width: 5),
+                        Text(
+                          '${service.durationMinutes} min',
+                          style: const TextStyle(fontSize: 12),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+
+              const SizedBox(width: 16),
+
+              Text(
+                _price(service.price),
+                style: TextStyle(
+                  color: colorScheme.primary,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+
+              const SizedBox(width: 18),
+
+              SizedBox(
+                height: 38,
+                child: FilledButton(
+                  onPressed: () => widget.onSchedule(service),
+                  child: const Text('Agendar'),
+                ),
+              ),
+            ],
           ),
         );
       }).toList(),
