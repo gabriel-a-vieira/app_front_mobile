@@ -1,3 +1,4 @@
+import 'package:app_front_mobile/widgets/common/brand_logo.dart';
 import 'package:app_front_mobile/models/system_module.dart';
 import 'package:app_front_mobile/pages/appointment_management_page.dart';
 import 'package:app_front_mobile/pages/availability_management_page.dart';
@@ -477,29 +478,6 @@ class _AppHeaderState extends State<AppHeader> {
     );
   }
 
-  Widget _buildLogo(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-
-    return Container(
-      width: 86,
-      height: 28,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: isDark ? Colors.white : Colors.black,
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: Text(
-        'softix',
-        style: TextStyle(
-          color: isDark ? Colors.black : Colors.white,
-          fontSize: 13,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-    );
-  }
-
   Widget _buildNavItem(
     BuildContext context, {
     required String label,
@@ -753,7 +731,7 @@ class _AppHeaderState extends State<AppHeader> {
       titleSpacing: 28,
       title: Row(
         children: [
-          _buildLogo(context),
+          const BrandLogo(height: 34),
           const SizedBox(width: 26),
           _buildNavItem(
             context,

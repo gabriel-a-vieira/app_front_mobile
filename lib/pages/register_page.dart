@@ -1,3 +1,4 @@
+import 'package:app_front_mobile/widgets/common/brand_logo.dart';
 import 'dart:async';
 
 import 'package:app_front_mobile/services/auth_service.dart';
@@ -389,7 +390,7 @@ class _RegisterPageState extends State<RegisterPage> {
       ),
       child: Row(
         children: [
-          const SizedBox(width: 44),
+          const SizedBox(width: 44, child: BrandSymbol(height: 30)),
 
           Expanded(
             child: Center(
