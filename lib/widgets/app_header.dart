@@ -10,6 +10,7 @@ import 'package:app_front_mobile/pages/product_management_page.dart';
 import 'package:app_front_mobile/pages/professional_management_page.dart';
 import 'package:app_front_mobile/pages/profile_page.dart';
 import 'package:app_front_mobile/pages/register_page.dart';
+import 'package:app_front_mobile/pages/schedule_block_management_page.dart';
 import 'package:app_front_mobile/pages/service_offering_management_page.dart';
 import 'package:app_front_mobile/pages/user_management_page.dart';
 import 'package:app_front_mobile/services/google_auth_service.dart';
@@ -225,6 +226,16 @@ class _AppHeaderState extends State<AppHeader> {
     );
   }
 
+  Future<void> _openScheduleBlockManagementPage() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => ScheduleBlockManagementPage(
+          currentUserRole: _loggedUserRole ?? '',
+        ),
+      ),
+    );
+  }
+
   Future<void> _openAppointmentManagementPage() async {
     await Navigator.of(context).push(
       MaterialPageRoute(
@@ -354,6 +365,11 @@ class _AppHeaderState extends State<AppHeader> {
           return;
         }
 
+        if (value == 'schedule-blocks') {
+          _openScheduleBlockManagementPage();
+          return;
+        }
+
         if (value == 'appointment') {
           _openAppointmentManagementPage();
           return;
@@ -421,6 +437,11 @@ class _AppHeaderState extends State<AppHeader> {
             const PopupMenuItem<String>(
               value: 'availability',
               child: Text('Disponibilidade'),
+            ),
+          if (UserPermissions.can(SystemModule.availability, CrudAction.list))
+            const PopupMenuItem<String>(
+              value: 'schedule-blocks',
+              child: Text('Bloqueios de agenda'),
             ),
           if (UserPermissions.can(
             SystemModule.serviceOffering,
