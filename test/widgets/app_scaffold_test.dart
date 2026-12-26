@@ -55,7 +55,7 @@ void main() {
 
       // Footer: brand mark + copyright line, distinct from the header logo.
       expect(
-        find.textContaining('Softix — Sistema de agendamentos'),
+        find.textContaining('· Schedule App'),
         findsOneWidget,
       );
     },
