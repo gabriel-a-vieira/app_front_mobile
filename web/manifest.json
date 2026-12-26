@@ -1,6 +1,6 @@
 {
-    "name": "Softix",
-    "short_name": "Softix",
+    "name": "Schedule App",
+    "short_name": "Schedule App",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#F8FAFC",

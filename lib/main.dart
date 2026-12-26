@@ -40,7 +40,7 @@ class MyApp extends StatelessWidget {
     final localeProvider = Provider.of<LocaleProvider>(context);
 
     return MaterialApp(
-      title: 'Softix',
+      title: 'Schedule App',
       debugShowCheckedModeBanner: false,
       home:
           const HomePage(), // Definir diretamente a HomePage como tela inicial

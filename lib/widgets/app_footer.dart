@@ -28,7 +28,7 @@ class AppFooter extends StatelessWidget {
           children: [
             const BrandLogo(height: 22),
             Text(
-              '© $year Softix — Sistema de agendamentos',
+              '© $year · Schedule App',
               style: TextStyle(
                 color: colorScheme.onSurface.withOpacity(0.6),
                 fontSize: 12,
