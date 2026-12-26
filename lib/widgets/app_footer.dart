@@ -1,3 +1,4 @@
+import 'package:app_front_mobile/widgets/common/brand_logo.dart';
 import 'package:flutter/material.dart';
 
 /// Minimal footer used on every screen: brand mark + copyright, no links to
@@ -8,7 +9,6 @@ class AppFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final year = DateTime.now().year;
 
     return Container(
@@ -26,23 +26,7 @@ class AppFooter extends StatelessWidget {
           spacing: 10,
           runSpacing: 4,
           children: [
-            Container(
-              width: 56,
-              height: 20,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: isDark ? Colors.white : Colors.black,
-                borderRadius: BorderRadius.circular(4),
-              ),
-              child: Text(
-                'softix',
-                style: TextStyle(
-                  color: isDark ? Colors.black : Colors.white,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
+            const BrandLogo(height: 22),
             Text(
               '© $year Softix — Sistema de agendamentos',
               style: TextStyle(

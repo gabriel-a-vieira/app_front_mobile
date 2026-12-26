@@ -1,3 +1,4 @@
+import 'package:app_front_mobile/widgets/common/brand_logo.dart';
 import 'package:app_front_mobile/widgets/app_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -47,7 +48,7 @@ void main() {
       expect(find.text('conteudo da tela'), findsOneWidget);
 
       // Header logo + footer brand mark both say "softix".
-      expect(find.text('softix'), findsNWidgets(2));
+      expect(find.byType(BrandLogo), findsNWidgets(2));
       // Header: nav items, no admin menu for a logged-out visitor.
       expect(find.text('Entrar'), findsOneWidget);
       expect(find.text('ADMIN'), findsNothing);

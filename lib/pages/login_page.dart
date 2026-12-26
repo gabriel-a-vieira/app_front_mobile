@@ -1,3 +1,4 @@
+import 'package:app_front_mobile/widgets/common/brand_logo.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
@@ -236,6 +237,7 @@ class _LoginPageState extends State<LoginPage> {
       ),
       child: Row(
         children: [
+          const BrandSymbol(height: 32),
           const Spacer(),
           Text(
             l10n.accessAccount,

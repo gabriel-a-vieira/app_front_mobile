@@ -1,11 +1,11 @@
 {
-    "name": "app_front_mobile",
-    "short_name": "app_front_mobile",
+    "name": "Softix",
+    "short_name": "Softix",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F8FAFC",
+    "theme_color": "#01241E",
+    "description": "Agende seus horários online e organize os atendimentos do seu estabelecimento.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
