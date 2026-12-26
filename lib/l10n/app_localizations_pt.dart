@@ -118,7 +118,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get loginRequiredForAppointments =>
-      'Voce precisa estar logado para visualizar seus agendamentos.';
+      'Você precisa estar logado para visualizar seus agendamentos.';
 
   @override
   String get findABusinessHint => 'Encontre um estabelecimento';
@@ -140,7 +140,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get loadMore => 'Carregar mais';
 
   @override
-  String get navHome => 'Inicio';
+  String get navHome => 'Início';
 
   @override
   String get navSearch => 'Buscar';
@@ -149,10 +149,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get navMyAppointments => 'Meus Agendamentos';
 
   @override
-  String get welcomeMessage => 'Seja bem vindo(a)';
+  String get welcomeMessage => 'Agende seu próximo horário';
 
   @override
-  String get nearbyBusinesses => 'Empresas proximas';
+  String get welcomeSubtitle =>
+      'Encontre um estabelecimento, escolha o serviço e reserve em poucos cliques.';
+
+  @override
+  String get nearbyBusinesses => 'Estabelecimentos';
 
   @override
   String get forgotPasswordEmailStep =>

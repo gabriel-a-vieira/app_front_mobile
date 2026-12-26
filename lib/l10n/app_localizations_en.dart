@@ -149,10 +149,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navMyAppointments => 'My Appointments';
 
   @override
-  String get welcomeMessage => 'Welcome';
+  String get welcomeMessage => 'Book your next appointment';
 
   @override
-  String get nearbyBusinesses => 'Nearby businesses';
+  String get welcomeSubtitle =>
+      'Find a business, pick a service and book in a few clicks.';
+
+  @override
+  String get nearbyBusinesses => 'Businesses';
 
   @override
   String get forgotPasswordEmailStep =>
