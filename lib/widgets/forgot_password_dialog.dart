@@ -407,7 +407,7 @@ class _ForgotPasswordDialogState extends State<ForgotPasswordDialog> {
                   style: TextStyle(
                     color: _resendIn > 0
                         ? AuthDialogColors.hintText
-                        : AuthDialogColors.linkBlue,
+                        : AuthDialogColors.link,
                   ),
                 ),
               ),
@@ -455,8 +455,8 @@ class _ForgotPasswordDialogState extends State<ForgotPasswordDialog> {
       child: FilledButton(
         onPressed: _loading ? null : onPressed,
         style: FilledButton.styleFrom(
-          backgroundColor: AuthDialogColors.primaryBlue,
-          disabledBackgroundColor: AuthDialogColors.primaryBlueDisabled,
+          backgroundColor: AuthDialogColors.primary,
+          disabledBackgroundColor: AuthDialogColors.primaryDisabled,
           foregroundColor: AuthDialogColors.whiteText,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),

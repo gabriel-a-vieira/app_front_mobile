@@ -1,5 +1,6 @@
 import 'package:app_front_mobile/l10n/app_localizations.dart';
 import 'package:app_front_mobile/pages/home_page.dart';
+import 'package:app_front_mobile/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
@@ -52,8 +53,8 @@ class MyApp extends StatelessWidget {
       ],
       supportedLocales: AppLocalizations.supportedLocales,
       themeMode: themeNotifier.themeMode, // Definir o modo de tema
-      theme: ThemeData.light(), // Tema claro
-      darkTheme: ThemeData.dark(), // Tema escuro
+      theme: AppTheme.light, // Tema claro
+      darkTheme: AppTheme.dark, // Tema escuro
     );
   }
 }

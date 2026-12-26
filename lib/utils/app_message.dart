@@ -1,4 +1,5 @@
 import 'package:app_front_mobile/utils/api_error_handler.dart';
+import 'package:app_front_mobile/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class AppMessage {
@@ -12,7 +13,7 @@ class AppMessage {
       context,
       message: message,
       icon: Icons.check_circle_outline,
-      backgroundColor: const Color(0xFF1E8F59),
+      backgroundColor: AppColors.messageSuccess,
     );
   }
 
@@ -20,13 +21,11 @@ class AppMessage {
     BuildContext context,
     String message,
   ) {
-    final colorScheme = Theme.of(context).colorScheme;
-
     _show(
       context,
       message: message,
       icon: Icons.error_outline,
-      backgroundColor: colorScheme.error,
+      backgroundColor: AppColors.messageError,
     );
   }
 
@@ -50,13 +49,11 @@ class AppMessage {
     BuildContext context,
     String message,
   ) {
-    final colorScheme = Theme.of(context).colorScheme;
-
     _show(
       context,
       message: message,
       icon: Icons.info_outline,
-      backgroundColor: colorScheme.primary,
+      backgroundColor: AppColors.messageInfo,
     );
   }
 

@@ -838,7 +838,7 @@ class _StatusBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
         color: active
-            ? const Color(0xFF1E8F59).withOpacity(0.16)
+            ? Theme.of(context).colorScheme.success.withOpacity(0.14)
             : Theme.of(context).colorScheme.error.withOpacity(0.14),
         borderRadius: BorderRadius.circular(999),
       ),
@@ -846,7 +846,7 @@ class _StatusBadge extends StatelessWidget {
         active ? 'Ativo' : 'Inativo',
         style: TextStyle(
           color: active
-              ? const Color(0xFF2EC27E)
+              ? Theme.of(context).colorScheme.success
               : Theme.of(context).colorScheme.error,
           fontSize: 12,
           fontWeight: FontWeight.w700,

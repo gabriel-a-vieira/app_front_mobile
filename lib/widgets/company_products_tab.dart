@@ -191,14 +191,14 @@ class _ProductCard extends StatelessWidget {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(999),
                         color: available
-                            ? const Color(0xFF2EAD72).withOpacity(0.12)
+                            ? Theme.of(context).colorScheme.success.withOpacity(0.12)
                             : colorScheme.error.withOpacity(0.12),
                       ),
                       child: Text(
                         available ? 'Disponível' : 'Indisponível',
                         style: TextStyle(
                           color: available
-                              ? const Color(0xFF2EAD72)
+                              ? Theme.of(context).colorScheme.success
                               : colorScheme.error,
                           fontSize: 11,
                           fontWeight: FontWeight.w700,

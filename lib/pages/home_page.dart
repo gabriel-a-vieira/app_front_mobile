@@ -291,7 +291,7 @@ class _HomePageState extends State<HomePage> {
         ),
         filled: true,
         fillColor: isDark
-            ? const Color(0xFF15171D)
+            ? AppColors.darkSurface
             : colorScheme.surfaceContainerHighest,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
@@ -337,10 +337,10 @@ class _HomePageState extends State<HomePage> {
             avatar: Icon(
               _favoritesOnly ? Icons.favorite : Icons.favorite_border,
               size: 18,
-              color: _favoritesOnly ? const Color(0xFFE34B4B) : null,
+              color: _favoritesOnly ? Theme.of(context).colorScheme.favorite : null,
             ),
             label: Text(AppLocalizations.of(context).favoritesLabel),
-            selectedColor: const Color(0xFFE34B4B).withOpacity(0.18),
+            selectedColor: Theme.of(context).colorScheme.favorite.withOpacity(0.18),
             onSelected: (_) => _toggleFavoritesOnly(),
           ),
         ..._companyTypes.map((type) {

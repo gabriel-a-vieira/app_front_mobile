@@ -8,6 +8,7 @@ import 'package:app_front_mobile/widgets/company_services_tab.dart';
 import 'package:app_front_mobile/widgets/company_professionals_tab.dart';
 import 'package:app_front_mobile/widgets/company_reviews_tab.dart';
 import 'package:app_front_mobile/widgets/service_booking_modal.dart';
+import 'package:app_front_mobile/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:app_front_mobile/widgets/company_products_tab.dart';
@@ -585,13 +586,13 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
             height: 42,
             decoration: BoxDecoration(
               color: Theme.of(context).brightness == Brightness.dark
-                  ? const Color(0xFF181B22)
+                  ? AppColors.darkSurfaceElevated
                   : colorScheme.surfaceContainerHighest,
               shape: BoxShape.circle,
             ),
             child: Icon(
               _favorited ? Icons.favorite : Icons.favorite_border,
-              color: const Color(0xFFE34B4B),
+              color: Theme.of(context).colorScheme.favorite,
             ),
           ),
         ),
@@ -603,8 +604,8 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
           child: ElevatedButton(
             onPressed: _openMainSchedule,
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFFF9F38),
-              foregroundColor: Colors.black87,
+              backgroundColor: colorScheme.primary,
+              foregroundColor: colorScheme.onPrimary,
               padding: const EdgeInsets.symmetric(horizontal: 18),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
@@ -666,7 +667,7 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.star, color: Color(0xFFFFB800), size: 18),
+            Icon(Icons.star, color: Theme.of(context).colorScheme.rating, size: 18),
             const SizedBox(width: 6),
             Text(
               _reviewSummary.average.toStringAsFixed(1),
@@ -700,7 +701,7 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
       height: 410,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF0F1116) : const Color(0xFFEDEFF4),
+        color: isDark ? AppColors.darkSurface : AppColors.lightFill,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: Theme.of(context).colorScheme.outline.withOpacity(0.18),
@@ -920,7 +921,7 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF171920) : colorScheme.surface,
+        color: isDark ? AppColors.darkSurface : colorScheme.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: colorScheme.outline.withOpacity(0.18)),
       ),
@@ -1039,13 +1040,13 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
                               vertical: 3,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF1E8F59).withOpacity(0.16),
+                              color: Theme.of(context).colorScheme.success.withOpacity(0.14),
                               borderRadius: BorderRadius.circular(999),
                             ),
-                            child: const Text(
+                            child: Text(
                               'Hoje',
                               style: TextStyle(
-                                color: Color(0xFF2EC27E),
+                                color: Theme.of(context).colorScheme.success,
                                 fontSize: 11,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -1196,7 +1197,7 @@ class _CompanyDetailPageState extends State<CompanyDetailPage> {
                     height: 42,
                     decoration: BoxDecoration(
                       color: Theme.of(context).brightness == Brightness.dark
-                          ? const Color(0xFF232732)
+                          ? AppColors.darkSurfaceElevated
                           : Theme.of(
                               context,
                             ).colorScheme.surfaceContainerHighest,
@@ -1238,7 +1239,7 @@ class _AmenityCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 14),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF12151C) : colorScheme.surface,
+        color: isDark ? AppColors.darkSurface : colorScheme.surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: colorScheme.outline.withOpacity(0.18)),
       ),

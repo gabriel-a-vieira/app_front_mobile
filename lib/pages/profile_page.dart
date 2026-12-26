@@ -7,6 +7,7 @@ import 'package:app_front_mobile/storage/token_storage.dart';
 import 'package:app_front_mobile/utils/app_message.dart';
 import 'package:app_front_mobile/utils/input_formatters.dart';
 import 'package:app_front_mobile/widgets/app_scaffold.dart';
+import 'package:app_front_mobile/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:app_front_mobile/config/api_config.dart';
 
@@ -911,7 +912,7 @@ class _ProfilePageState extends State<ProfilePage> {
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
               color: linked
-                  ? const Color(0xFF2EAD72).withOpacity(0.12)
+                  ? Theme.of(context).colorScheme.success.withOpacity(0.12)
                   : colorScheme.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(999),
             ),
@@ -919,7 +920,7 @@ class _ProfilePageState extends State<ProfilePage> {
               linked ? 'Vinculada' : 'Não vinculada',
               style: TextStyle(
                 color: linked
-                    ? const Color(0xFF2EAD72)
+                    ? Theme.of(context).colorScheme.success
                     : colorScheme.onSurface.withOpacity(0.65),
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
@@ -943,7 +944,7 @@ class _ProfilePageState extends State<ProfilePage> {
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF15171D) : colorScheme.surface,
+        color: isDark ? AppColors.darkSurface : colorScheme.surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: colorScheme.outline.withOpacity(0.20)),
       ),

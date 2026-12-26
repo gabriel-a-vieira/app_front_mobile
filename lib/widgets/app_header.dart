@@ -18,6 +18,7 @@ import 'package:app_front_mobile/utils/auth_gate.dart';
 import 'package:app_front_mobile/utils/auth_session.dart';
 import 'package:app_front_mobile/utils/user_permissions.dart';
 import 'package:country_flags/country_flags.dart';
+import 'package:app_front_mobile/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -533,11 +534,11 @@ class _AppHeaderState extends State<AppHeader> {
     final isDark = theme.brightness == Brightness.dark;
 
     final menuBackgroundColor = isDark
-        ? const Color(0xFF17191E)
+        ? AppColors.darkSurfaceElevated
         : colorScheme.surface;
 
     final menuBorderColor = isDark
-        ? const Color(0xFF2C313A)
+        ? AppColors.darkBorder
         : colorScheme.outline.withOpacity(0.35);
 
     final textColor = colorScheme.onSurface;

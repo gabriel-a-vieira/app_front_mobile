@@ -3,6 +3,7 @@ import 'package:app_front_mobile/storage/token_storage.dart';
 import 'package:app_front_mobile/utils/api_error_handler.dart';
 import 'package:app_front_mobile/utils/app_message.dart';
 import 'package:app_front_mobile/utils/auth_gate.dart';
+import 'package:app_front_mobile/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:app_front_mobile/config/api_config.dart';
@@ -94,7 +95,7 @@ class _CompanyReviewsTabState extends State<CompanyReviewsTab> {
         (index) => Icon(
           index < value ? Icons.star : Icons.star_border,
           size: size,
-          color: Colors.amber,
+          color: Theme.of(context).colorScheme.rating,
         ),
       ),
     );
@@ -327,7 +328,7 @@ class _ReviewDialogState extends State<_ReviewDialog> {
                   },
                   icon: Icon(
                     index < _rating ? Icons.star : Icons.star_border,
-                    color: Colors.amber,
+                    color: Theme.of(context).colorScheme.rating,
                     size: 32,
                   ),
                 ),

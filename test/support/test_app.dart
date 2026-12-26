@@ -1,5 +1,6 @@
 import 'package:app_front_mobile/l10n/app_localizations.dart';
 import 'package:app_front_mobile/locale_provider.dart';
+import 'package:app_front_mobile/theme/app_theme.dart';
 import 'package:app_front_mobile/theme_notifier.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -31,6 +32,8 @@ Widget testApp(Widget home) {
       ],
       supportedLocales: AppLocalizations.supportedLocales,
       locale: const Locale('pt', 'BR'),
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
       home: home,
     ),
   );

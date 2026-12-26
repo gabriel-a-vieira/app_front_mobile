@@ -4,6 +4,7 @@ import 'package:app_front_mobile/services/auth_service.dart';
 import 'package:app_front_mobile/services/google_auth_service.dart';
 import 'package:app_front_mobile/utils/app_message.dart';
 import 'package:app_front_mobile/widgets/google_auth_button.dart';
+import 'package:app_front_mobile/theme/auth_dialog_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
@@ -54,23 +55,23 @@ class _RegisterPageState extends State<RegisterPage> {
 
   static const Color _modalColor = AppColors.darkSurface;
 
-  static const Color _headerColor = Color(0xFF1A1E26);
+  static const Color _headerColor = AuthDialogColors.header;
 
-  static const Color _borderColor = Color(0xFF2A2F38);
+  static const Color _borderColor = AuthDialogColors.border;
 
   static const Color _inputFillColor = AppColors.darkInputFill;
 
-  static const Color _primaryBlue = Color(0xFF0089F7);
+  static const Color _primaryColor = AuthDialogColors.primary;
 
-  static const Color _whiteText = Color(0xFFF5F7FA);
+  static const Color _whiteText = AuthDialogColors.whiteText;
 
-  static const Color _mutedText = Color(0xFF9EA6B2);
+  static const Color _mutedText = AuthDialogColors.mutedText;
 
-  static const Color _hintText = Color(0xFF8D95A3);
+  static const Color _hintText = AuthDialogColors.hintText;
 
-  static const Color _linkBlue = Color(0xFF36A9FF);
+  static const Color _linkColor = AuthDialogColors.link;
 
-  static const Color _dangerRed = Color(0xFFFF5A5F);
+  static const Color _dangerRed = AuthDialogColors.dangerRed;
 
   @override
   void initState() {
@@ -354,8 +355,8 @@ class _RegisterPageState extends State<RegisterPage> {
                         trackVisibility: _showScrollbar,
                         thickness: 8,
                         radius: const Radius.circular(999),
-                        thumbColor: const Color(0xFF7B7F88),
-                        trackColor: const Color(0xFF242832),
+                        thumbColor: AuthDialogColors.mutedText,
+                        trackColor: AuthDialogColors.border,
                         child: SingleChildScrollView(
                           controller: _scrollController,
                           primary: false,
@@ -412,9 +413,9 @@ class _RegisterPageState extends State<RegisterPage> {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: const Color(0xFF3A3F4A),
+                color: AuthDialogColors.closeButton,
                 shape: BoxShape.circle,
-                border: Border.all(color: _primaryBlue, width: 1.5),
+                border: Border.all(color: AuthDialogColors.closeButtonBorder, width: 1.5),
               ),
               child: const Icon(Icons.close, color: _whiteText, size: 20),
             ),
@@ -617,7 +618,7 @@ class _RegisterPageState extends State<RegisterPage> {
           child: FilledButton(
             onPressed: _loading ? null : _submit,
             style: FilledButton.styleFrom(
-              backgroundColor: _primaryBlue,
+              backgroundColor: _primaryColor,
               foregroundColor: _whiteText,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
@@ -674,7 +675,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 child: Text(
                   l10n.goToLogin,
                   style: const TextStyle(
-                    color: _linkBlue,
+                    color: _linkColor,
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                   ),
@@ -704,11 +705,11 @@ class _RegisterPageState extends State<RegisterPage> {
               Text(
                 l10n.termsOfUse,
                 style: const TextStyle(
-                  color: Color(0xFFBFC7D3),
+                  color: AuthDialogColors.softText,
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
                   decoration: TextDecoration.underline,
-                  decorationColor: Color(0xFFBFC7D3),
+                  decorationColor: AuthDialogColors.softText,
                 ),
               ),
             ],
@@ -726,9 +727,9 @@ class _FieldLabel extends StatelessWidget {
 
   const _FieldLabel({required this.title, this.requiredField = false});
 
-  static const Color _whiteText = Color(0xFFF5F7FA);
+  static const Color _whiteText = AuthDialogColors.whiteText;
 
-  static const Color _dangerRed = Color(0xFFFF5A5F);
+  static const Color _dangerRed = AuthDialogColors.dangerRed;
 
   @override
   Widget build(BuildContext context) {
@@ -773,11 +774,11 @@ class _SocialButton extends StatelessWidget {
     required this.onTap,
   });
 
-  static const Color _socialButtonColor = Color(0xFF090B10);
+  static const Color _socialButtonColor = AuthDialogColors.socialButton;
 
-  static const Color _borderColor = Color(0xFF2A2F38);
+  static const Color _borderColor = AuthDialogColors.border;
 
-  static const Color _whiteText = Color(0xFFF5F7FA);
+  static const Color _whiteText = AuthDialogColors.whiteText;
 
   @override
   Widget build(BuildContext context) {

@@ -3,6 +3,7 @@ import 'package:app_front_mobile/storage/token_storage.dart';
 import 'package:app_front_mobile/utils/app_message.dart';
 import 'package:app_front_mobile/utils/file_download.dart';
 import 'package:app_front_mobile/widgets/customer_appointment_detail_modal.dart';
+import 'package:app_front_mobile/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:app_front_mobile/config/api_config.dart';
 import 'package:app_front_mobile/widgets/app_header.dart';
@@ -262,19 +263,19 @@ class _MyAppointmentsPageState extends State<MyAppointmentsPage> {
 
     switch (status.toUpperCase()) {
       case 'SCHEDULED':
-        return colorScheme.primary;
+        return colorScheme.info;
 
       case 'CONFIRMED':
-        return const Color(0xFF2EAD72);
+        return colorScheme.success;
 
       case 'CANCELLED':
         return colorScheme.error;
 
       case 'COMPLETED':
-        return const Color(0xFF2EAD72);
+        return colorScheme.success;
 
       case 'NO_SHOW':
-        return const Color(0xFFE09132);
+        return colorScheme.warning;
 
       default:
         return colorScheme.onSurface;
