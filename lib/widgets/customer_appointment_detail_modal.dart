@@ -1,4 +1,4 @@
-import 'package:app_front_mobile/services/customer_appointment_service.dart';
+import 'package:schedule_app_front/services/customer_appointment_service.dart';
 import 'package:flutter/material.dart';
 
 class CustomerAppointmentDetailModal extends StatelessWidget {

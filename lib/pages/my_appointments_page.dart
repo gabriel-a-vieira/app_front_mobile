@@ -1,14 +1,14 @@
-import 'package:app_front_mobile/utils/responsive.dart';
-import 'package:app_front_mobile/services/customer_appointment_service.dart';
-import 'package:app_front_mobile/storage/token_storage.dart';
-import 'package:app_front_mobile/utils/app_message.dart';
-import 'package:app_front_mobile/utils/file_download.dart';
-import 'package:app_front_mobile/widgets/customer_appointment_detail_modal.dart';
-import 'package:app_front_mobile/theme/app_colors.dart';
+import 'package:schedule_app_front/utils/responsive.dart';
+import 'package:schedule_app_front/services/customer_appointment_service.dart';
+import 'package:schedule_app_front/storage/token_storage.dart';
+import 'package:schedule_app_front/utils/app_message.dart';
+import 'package:schedule_app_front/utils/file_download.dart';
+import 'package:schedule_app_front/widgets/customer_appointment_detail_modal.dart';
+import 'package:schedule_app_front/theme/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:app_front_mobile/config/api_config.dart';
-import 'package:app_front_mobile/widgets/app_header.dart';
-import 'package:app_front_mobile/widgets/app_scaffold.dart';
+import 'package:schedule_app_front/config/api_config.dart';
+import 'package:schedule_app_front/widgets/app_header.dart';
+import 'package:schedule_app_front/widgets/app_scaffold.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class MyAppointmentsPage extends StatefulWidget {

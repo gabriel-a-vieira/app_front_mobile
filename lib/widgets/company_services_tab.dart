@@ -1,7 +1,7 @@
-import 'package:app_front_mobile/utils/responsive.dart';
-import 'package:app_front_mobile/services/public_company_service.dart';
+import 'package:schedule_app_front/utils/responsive.dart';
+import 'package:schedule_app_front/services/public_company_service.dart';
 import 'package:flutter/material.dart';
-import 'package:app_front_mobile/config/api_config.dart';
+import 'package:schedule_app_front/config/api_config.dart';
 
 class CompanyServicesTab extends StatefulWidget {
   final String companyId;

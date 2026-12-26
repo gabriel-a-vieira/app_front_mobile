@@ -1,4 +1,4 @@
-import 'package:app_front_mobile/services/public_company_service.dart';
+import 'package:schedule_app_front/services/public_company_service.dart';
 import 'package:flutter/material.dart';
 
 class BookingConfirmationResult {

@@ -1,5 +1,5 @@
-import 'package:app_front_mobile/services/user_lookup_service.dart';
-import 'package:app_front_mobile/widgets/common/single_select_lookup_dialog.dart';
+import 'package:schedule_app_front/services/user_lookup_service.dart';
+import 'package:schedule_app_front/widgets/common/single_select_lookup_dialog.dart';
 import 'package:flutter/material.dart';
 
 class UserLookupModal {

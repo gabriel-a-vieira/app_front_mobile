@@ -1,6 +1,6 @@
-import 'package:app_front_mobile/pages/schedule_block_form_page.dart';
-import 'package:app_front_mobile/pages/schedule_block_management_page.dart';
-import 'package:app_front_mobile/services/schedule_block_service.dart';
+import 'package:schedule_app_front/pages/schedule_block_form_page.dart';
+import 'package:schedule_app_front/pages/schedule_block_management_page.dart';
+import 'package:schedule_app_front/services/schedule_block_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

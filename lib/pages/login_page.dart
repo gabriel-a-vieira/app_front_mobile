@@ -1,4 +1,4 @@
-import 'package:app_front_mobile/widgets/common/brand_logo.dart';
+import 'package:schedule_app_front/widgets/common/brand_logo.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
@@ -7,13 +7,13 @@ import '../services/auth_service.dart';
 
 import 'dart:async';
 
-import 'package:app_front_mobile/services/google_auth_service.dart';
-import 'package:app_front_mobile/widgets/google_auth_button.dart';
-import 'package:app_front_mobile/utils/app_message.dart';
-import 'package:app_front_mobile/utils/auth_session.dart';
-import 'package:app_front_mobile/config/api_config.dart';
-import 'package:app_front_mobile/theme/auth_dialog_colors.dart';
-import 'package:app_front_mobile/widgets/forgot_password_dialog.dart';
+import 'package:schedule_app_front/services/google_auth_service.dart';
+import 'package:schedule_app_front/widgets/google_auth_button.dart';
+import 'package:schedule_app_front/utils/app_message.dart';
+import 'package:schedule_app_front/utils/auth_session.dart';
+import 'package:schedule_app_front/config/api_config.dart';
+import 'package:schedule_app_front/theme/auth_dialog_colors.dart';
+import 'package:schedule_app_front/widgets/forgot_password_dialog.dart';
 
 class LoginPage extends StatefulWidget {
   final void Function(AuthLoginResult result)? onLoginSuccess;

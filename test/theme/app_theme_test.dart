@@ -1,8 +1,8 @@
 import 'dart:math';
 
-import 'package:app_front_mobile/theme/app_colors.dart';
-import 'package:app_front_mobile/theme/app_theme.dart';
-import 'package:app_front_mobile/theme/auth_dialog_colors.dart';
+import 'package:schedule_app_front/theme/app_colors.dart';
+import 'package:schedule_app_front/theme/app_theme.dart';
+import 'package:schedule_app_front/theme/auth_dialog_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

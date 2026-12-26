@@ -1,5 +1,5 @@
-import 'package:app_front_mobile/services/auth_service.dart';
-import 'package:app_front_mobile/widgets/forgot_password_dialog.dart';
+import 'package:schedule_app_front/services/auth_service.dart';
+import 'package:schedule_app_front/widgets/forgot_password_dialog.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

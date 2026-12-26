@@ -1,5 +1,5 @@
-import 'package:app_front_mobile/widgets/common/brand_logo.dart';
-import 'package:app_front_mobile/widgets/app_scaffold.dart';
+import 'package:schedule_app_front/widgets/common/brand_logo.dart';
+import 'package:schedule_app_front/widgets/app_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

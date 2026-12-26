@@ -1,9 +1,9 @@
-import 'package:app_front_mobile/config/api_config.dart';
-import 'package:app_front_mobile/services/permission_service.dart';
-import 'package:app_front_mobile/services/profile_service.dart';
-import 'package:app_front_mobile/storage/token_storage.dart';
-import 'package:app_front_mobile/utils/auth_gate.dart';
-import 'package:app_front_mobile/utils/user_permissions.dart';
+import 'package:schedule_app_front/config/api_config.dart';
+import 'package:schedule_app_front/services/permission_service.dart';
+import 'package:schedule_app_front/services/profile_service.dart';
+import 'package:schedule_app_front/storage/token_storage.dart';
+import 'package:schedule_app_front/utils/auth_gate.dart';
+import 'package:schedule_app_front/utils/user_permissions.dart';
 import 'package:flutter/foundation.dart';
 
 /// Single funnel for "the session changed" - a login (local or Google, from

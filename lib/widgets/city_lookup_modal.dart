@@ -1,6 +1,6 @@
-import 'package:app_front_mobile/services/city_service.dart';
-import 'package:app_front_mobile/services/state_service.dart';
-import 'package:app_front_mobile/widgets/common/lookup_dialog_shell.dart';
+import 'package:schedule_app_front/services/city_service.dart';
+import 'package:schedule_app_front/services/state_service.dart';
+import 'package:schedule_app_front/widgets/common/lookup_dialog_shell.dart';
 import 'package:flutter/material.dart';
 
 class CityLookupModal {

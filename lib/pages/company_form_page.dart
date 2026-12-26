@@ -1,16 +1,16 @@
-import 'package:app_front_mobile/services/city_service.dart';
-import 'package:app_front_mobile/services/company_service.dart';
-import 'package:app_front_mobile/services/state_service.dart';
-import 'package:app_front_mobile/storage/token_storage.dart';
-import 'package:app_front_mobile/utils/app_message.dart';
-import 'package:app_front_mobile/utils/input_formatters.dart';
+import 'package:schedule_app_front/services/city_service.dart';
+import 'package:schedule_app_front/services/company_service.dart';
+import 'package:schedule_app_front/services/state_service.dart';
+import 'package:schedule_app_front/storage/token_storage.dart';
+import 'package:schedule_app_front/utils/app_message.dart';
+import 'package:schedule_app_front/utils/input_formatters.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:app_front_mobile/config/api_config.dart';
-import 'package:app_front_mobile/theme/app_colors.dart';
-import 'package:app_front_mobile/widgets/app_scaffold.dart';
-import 'package:app_front_mobile/widgets/city_lookup_modal.dart';
-import 'package:app_front_mobile/widgets/state_lookup_modal.dart';
+import 'package:schedule_app_front/config/api_config.dart';
+import 'package:schedule_app_front/theme/app_colors.dart';
+import 'package:schedule_app_front/widgets/app_scaffold.dart';
+import 'package:schedule_app_front/widgets/city_lookup_modal.dart';
+import 'package:schedule_app_front/widgets/state_lookup_modal.dart';
 
 class CompanyFormPage extends StatefulWidget {
   final String? companyId;

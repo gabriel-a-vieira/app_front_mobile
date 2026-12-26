@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:app_front_mobile/services/auth_service.dart';
-import 'package:app_front_mobile/utils/auth_session.dart';
+import 'package:schedule_app_front/services/auth_service.dart';
+import 'package:schedule_app_front/utils/auth_session.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:app_front_mobile/config/api_config.dart';
+import 'package:schedule_app_front/config/api_config.dart';
 
 class GoogleAuthService {
   GoogleAuthService._();

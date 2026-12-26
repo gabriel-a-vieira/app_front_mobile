@@ -1,20 +1,20 @@
-import 'package:app_front_mobile/utils/responsive.dart';
-import 'package:app_front_mobile/services/company_service.dart';
-import 'package:app_front_mobile/services/public_company_service.dart';
-import 'package:app_front_mobile/services/company_review_service.dart';
-import 'package:app_front_mobile/storage/token_storage.dart';
-import 'package:app_front_mobile/utils/auth_gate.dart';
-import 'package:app_front_mobile/utils/app_message.dart';
-import 'package:app_front_mobile/widgets/company_services_tab.dart';
-import 'package:app_front_mobile/widgets/company_professionals_tab.dart';
-import 'package:app_front_mobile/widgets/company_reviews_tab.dart';
-import 'package:app_front_mobile/widgets/service_booking_modal.dart';
-import 'package:app_front_mobile/theme/app_colors.dart';
+import 'package:schedule_app_front/utils/responsive.dart';
+import 'package:schedule_app_front/services/company_service.dart';
+import 'package:schedule_app_front/services/public_company_service.dart';
+import 'package:schedule_app_front/services/company_review_service.dart';
+import 'package:schedule_app_front/storage/token_storage.dart';
+import 'package:schedule_app_front/utils/auth_gate.dart';
+import 'package:schedule_app_front/utils/app_message.dart';
+import 'package:schedule_app_front/widgets/company_services_tab.dart';
+import 'package:schedule_app_front/widgets/company_professionals_tab.dart';
+import 'package:schedule_app_front/widgets/company_reviews_tab.dart';
+import 'package:schedule_app_front/widgets/service_booking_modal.dart';
+import 'package:schedule_app_front/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:app_front_mobile/widgets/company_products_tab.dart';
-import 'package:app_front_mobile/widgets/app_scaffold.dart';
-import 'package:app_front_mobile/config/api_config.dart';
+import 'package:schedule_app_front/widgets/company_products_tab.dart';
+import 'package:schedule_app_front/widgets/app_scaffold.dart';
+import 'package:schedule_app_front/config/api_config.dart';
 
 class CompanyDetailPage extends StatefulWidget {
   final CompanySummary company;

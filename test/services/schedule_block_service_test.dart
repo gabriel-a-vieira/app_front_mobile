@@ -1,4 +1,4 @@
-import 'package:app_front_mobile/services/schedule_block_service.dart';
+import 'package:schedule_app_front/services/schedule_block_service.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';

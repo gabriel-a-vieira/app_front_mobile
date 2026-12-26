@@ -1,4 +1,4 @@
-import 'package:app_front_mobile/pages/availability_form_page.dart';
+import 'package:schedule_app_front/pages/availability_form_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

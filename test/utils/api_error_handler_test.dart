@@ -1,4 +1,4 @@
-import 'package:app_front_mobile/utils/api_error_handler.dart';
+import 'package:schedule_app_front/utils/api_error_handler.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 

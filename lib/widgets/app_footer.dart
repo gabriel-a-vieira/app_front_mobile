@@ -1,4 +1,4 @@
-import 'package:app_front_mobile/widgets/common/brand_logo.dart';
+import 'package:schedule_app_front/widgets/common/brand_logo.dart';
 import 'package:flutter/material.dart';
 
 /// Minimal footer used on every screen: brand mark + copyright, no links to

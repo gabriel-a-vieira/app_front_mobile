@@ -1,12 +1,12 @@
-import 'package:app_front_mobile/l10n/app_localizations.dart';
-import 'package:app_front_mobile/pages/home_page.dart';
-import 'package:app_front_mobile/theme/app_theme.dart';
+import 'package:schedule_app_front/l10n/app_localizations.dart';
+import 'package:schedule_app_front/pages/home_page.dart';
+import 'package:schedule_app_front/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'theme_notifier.dart'; // O ThemeNotifier para controlar o tema
 import 'locale_provider.dart'; // O LocaleProvider para controlar o idioma
-import 'package:app_front_mobile/services/google_auth_service.dart';
+import 'package:schedule_app_front/services/google_auth_service.dart';
 
 Future<void> main() async {
   

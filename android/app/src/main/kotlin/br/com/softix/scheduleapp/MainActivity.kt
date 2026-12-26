@@ -1,4 +1,4 @@
-package com.example.app_front_mobile
+package br.com.softix.scheduleapp
 
 import io.flutter.embedding.android.FlutterActivity
 

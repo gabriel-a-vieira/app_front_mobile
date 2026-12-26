@@ -1,11 +1,11 @@
-import 'package:app_front_mobile/utils/responsive.dart';
-import 'package:app_front_mobile/services/customer_appointment_service.dart';
-import 'package:app_front_mobile/services/public_company_service.dart';
-import 'package:app_front_mobile/storage/token_storage.dart';
-import 'package:app_front_mobile/utils/app_message.dart';
-import 'package:app_front_mobile/widgets/booking_confirmation_modal.dart';
+import 'package:schedule_app_front/utils/responsive.dart';
+import 'package:schedule_app_front/services/customer_appointment_service.dart';
+import 'package:schedule_app_front/services/public_company_service.dart';
+import 'package:schedule_app_front/storage/token_storage.dart';
+import 'package:schedule_app_front/utils/app_message.dart';
+import 'package:schedule_app_front/widgets/booking_confirmation_modal.dart';
 import 'package:flutter/material.dart';
-import 'package:app_front_mobile/config/api_config.dart';
+import 'package:schedule_app_front/config/api_config.dart';
 
 /// Formats a [DateTime] as the "yyyy-MM-dd" shape the API expects.
 String formatApiDate(DateTime date) {

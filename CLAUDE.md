@@ -1,4 +1,4 @@
-# app_front_mobile — Frontend/Mobile do Schedule App
+# schedule_app_front — Frontend/Mobile do Schedule App
 
 Contexto geral do produto em `../CLAUDE.md`. Este arquivo cobre convenções e problemas específicos do frontend Flutter.
 

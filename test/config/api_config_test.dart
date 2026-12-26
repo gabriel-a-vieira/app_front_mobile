@@ -1,4 +1,4 @@
-import 'package:app_front_mobile/config/api_config.dart';
+import 'package:schedule_app_front/config/api_config.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

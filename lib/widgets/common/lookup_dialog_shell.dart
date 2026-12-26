@@ -1,4 +1,4 @@
-import 'package:app_front_mobile/theme/app_colors.dart';
+import 'package:schedule_app_front/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 /// Shared header for the "lookup" dialogs (city, state, ...): a title with
