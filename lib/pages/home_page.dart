@@ -1,7 +1,6 @@
 import 'package:app_front_mobile/services/company_service.dart';
-import 'package:app_front_mobile/widgets/common/company_cover.dart';
-import 'package:app_front_mobile/widgets/common/surface_card.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:app_front_mobile/pages/company_detail_page.dart';
 import 'package:app_front_mobile/storage/token_storage.dart';
 import 'package:app_front_mobile/utils/auth_gate.dart';
@@ -10,6 +9,7 @@ import 'package:app_front_mobile/widgets/app_header.dart';
 import 'package:app_front_mobile/widgets/app_scaffold.dart';
 
 import '../l10n/app_localizations.dart';
+import '../locale_provider.dart';
 import 'package:app_front_mobile/config/api_config.dart';
 import 'package:app_front_mobile/utils/api_error_handler.dart';
 import 'package:app_front_mobile/theme/app_colors.dart';
@@ -210,87 +210,104 @@ class _HomePageState extends State<HomePage> {
     _reloadCompanies();
   }
 
-  Widget _buildHero(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
+  String _formatDate(BuildContext context) {
+    final now = DateTime.now();
+    final locale = Provider.of<LocaleProvider>(context, listen: false).locale;
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 44),
-      decoration: BoxDecoration(
-        color: AppColors.brandDark,
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 680),
-          child: Column(
-            children: [
-              Text(
-                l10n.welcomeMessage,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 30,
-                  fontWeight: FontWeight.w700,
-                  height: 1.2,
-                ),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                l10n.welcomeSubtitle,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.78),
-                  fontSize: 15,
-                  height: 1.4,
-                ),
-              ),
-              const SizedBox(height: 26),
-              _buildSearchInput(context),
-            ],
-          ),
-        ),
-      ),
-    );
+    if (locale.languageCode == 'en') {
+      final weekDays = [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+      ];
+
+      final months = [
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec',
+      ];
+
+      return '${weekDays[now.weekday - 1]}, ${months[now.month - 1]} ${now.day}, ${now.year}';
+    }
+
+    final weekDays = [
+      'Segunda-feira',
+      'Terca-feira',
+      'Quarta-feira',
+      'Quinta-feira',
+      'Sexta-feira',
+      'Sabado',
+      'Domingo',
+    ];
+
+    final months = [
+      'jan',
+      'fev',
+      'mar',
+      'abr',
+      'mai',
+      'jun',
+      'jul',
+      'ago',
+      'set',
+      'out',
+      'nov',
+      'dez',
+    ];
+
+    return '${weekDays[now.weekday - 1]}, ${now.day} ${months[now.month - 1]} ${now.year}';
   }
 
   Widget _buildSearchInput(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return TextField(
       controller: _searchController,
-      textInputAction: TextInputAction.search,
       onSubmitted: (_) => _reloadCompanies(),
-      style: TextStyle(color: colorScheme.onSurface, fontSize: 15),
+      style: TextStyle(color: colorScheme.onSurface, fontSize: 14),
       decoration: InputDecoration(
-        hintText: l10n.findABusinessHint,
-        prefixIcon: Icon(Icons.search, color: colorScheme.onSurfaceVariant),
-        suffixIcon: Padding(
-          padding: const EdgeInsets.all(6),
-          child: FilledButton(
-            onPressed: _reloadCompanies,
-            style: FilledButton.styleFrom(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
-            child: Text(l10n.navSearch),
-          ),
+        hintText: AppLocalizations.of(context).findABusinessHint,
+        prefixIcon: Icon(
+          Icons.search,
+          color: colorScheme.onSurface.withOpacity(0.65),
+        ),
+        suffixIcon: IconButton(
+          onPressed: _reloadCompanies,
+          icon: const Icon(Icons.arrow_forward),
         ),
         filled: true,
-        fillColor: colorScheme.surface,
+        fillColor: isDark
+            ? AppColors.darkSurface
+            : colorScheme.surfaceContainerHighest,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 18,
         ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
+          borderRadius: BorderRadius.circular(6),
+          borderSide: BorderSide(color: colorScheme.outline.withOpacity(0.25)),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(6),
+          borderSide: BorderSide(color: colorScheme.outline.withOpacity(0.25)),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.brandLight, width: 2),
+          borderRadius: BorderRadius.circular(6),
+          borderSide: BorderSide(color: colorScheme.primary),
         ),
       ),
     );
@@ -380,11 +397,7 @@ class _HomePageState extends State<HomePage> {
           padding: const EdgeInsets.symmetric(vertical: 64),
           child: Column(
             children: [
-              Icon(
-                Icons.search_off,
-                color: colorScheme.onSurfaceVariant,
-                size: 56,
-              ),
+              Icon(Icons.location_on, color: colorScheme.error, size: 72),
               const SizedBox(height: 16),
               Text(
                 AppLocalizations.of(context).noBusinessesFound,
@@ -468,15 +481,32 @@ class _HomePageState extends State<HomePage> {
     return AppScaffold(
       currentRoute: AppHeaderRoute.home,
       body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 24, 24, 48),
+        padding: const EdgeInsets.fromLTRB(24, 34, 24, 48),
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 1180),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildHero(context),
-                const SizedBox(height: 36),
+                Text(
+                  AppLocalizations.of(context).welcomeMessage,
+                  style: TextStyle(
+                    color: colorScheme.onSurface,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  _formatDate(context),
+                  style: TextStyle(
+                    color: colorScheme.onSurface.withOpacity(0.7),
+                    fontSize: 13,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                _buildSearchInput(context),
+                const SizedBox(height: 42),
                 Text(
                   AppLocalizations.of(context).nearbyBusinesses,
                   style: TextStyle(
@@ -507,63 +537,88 @@ class _CompanyCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     final displayName = company.tradeName.isNotEmpty
         ? company.tradeName
         : company.legalName;
 
-    return SurfaceCard(
-      onTap: onTap,
-      padding: EdgeInsets.zero,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          CompanyCover(
-            imageUrl: company.imageUrl,
-            name: displayName,
-            height: 150,
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: isDark
+                ? AppColors.darkSurface
+                : colorScheme.surfaceContainerHighest,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: colorScheme.outline.withOpacity(0.25)),
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        displayName,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: colorScheme.onSurface,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Container(
+                  width: 54,
+                  height: 54,
+                  color: colorScheme.primary.withOpacity(0.12),
+                  child: company.imageUrl.trim().isEmpty
+                      ? Icon(
+                          Icons.storefront,
+                          color: colorScheme.primary,
+                          size: 28,
+                        )
+                      : Image.network(
+                          company.imageUrl,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) => Icon(
+                            Icons.storefront,
+                            color: colorScheme.primary,
+                            size: 28,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        company.typeLabel,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: colorScheme.onSurfaceVariant,
-                          fontSize: 13,
-                        ),
-                      ),
-                    ],
-                  ),
                 ),
-                if (company.favorited) ...[
-                  const SizedBox(width: 8),
-                  Icon(Icons.favorite, color: colorScheme.favorite, size: 20),
-                ],
-                const SizedBox(width: 8),
-                Icon(Icons.chevron_right, color: colorScheme.onSurfaceVariant),
-              ],
-            ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      displayName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: colorScheme.onSurface,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      company.typeLabel,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: colorScheme.onSurface.withOpacity(0.65),
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              Icon(
+                Icons.chevron_right,
+                color: colorScheme.onSurface.withOpacity(0.55),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
