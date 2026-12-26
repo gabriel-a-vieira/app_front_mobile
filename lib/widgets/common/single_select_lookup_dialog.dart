@@ -1,3 +1,5 @@
+import 'package:app_front_mobile/widgets/common/responsive_grid_row.dart';
+import 'package:app_front_mobile/utils/responsive.dart';
 import 'package:flutter/material.dart';
 import 'package:app_front_mobile/theme/app_colors.dart';
 
@@ -50,7 +52,10 @@ class SingleSelectLookupDialog<T> extends StatefulWidget {
   final String title;
   final String searchHint;
   final List<LookupColumn<T>> columns;
-  final Future<LookupPage<T>> Function({required int page, required String search})
+  final Future<LookupPage<T>> Function({
+    required int page,
+    required String search,
+  })
   loadPage;
   final String errorLabel;
   final String emptyLabel;
@@ -216,23 +221,24 @@ class _SingleSelectLookupDialogState<T>
       ),
       child: Column(
         children: [
-          Container(
-            height: 46,
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            child: Row(
-              children: widget.columns
-                  .map(
-                    (column) => Expanded(
-                      flex: column.flex,
-                      child: Text(
-                        column.label,
-                        style: const TextStyle(fontWeight: FontWeight.w800),
+          if (!isCompactScreen(context))
+            Container(
+              height: 46,
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              child: Row(
+                children: widget.columns
+                    .map(
+                      (column) => Expanded(
+                        flex: column.flex,
+                        child: Text(
+                          column.label,
+                          style: const TextStyle(fontWeight: FontWeight.w800),
+                        ),
                       ),
-                    ),
-                  )
-                  .toList(),
+                    )
+                    .toList(),
+              ),
             ),
-          ),
           Expanded(
             child: ListView.separated(
               itemCount: _items.length,
@@ -243,17 +249,19 @@ class _SingleSelectLookupDialogState<T>
                 return InkWell(
                   onTap: () => Navigator.of(context).pop(item),
                   child: Container(
-                    height: 52,
+                    height: ResponsiveGridRow.height(context, 52),
                     padding: const EdgeInsets.symmetric(horizontal: 14),
-                    child: Row(
-                      children: widget.columns
-                          .map(
-                            (column) => Expanded(
-                              flex: column.flex,
-                              child: column.cellBuilder(item),
-                            ),
-                          )
-                          .toList(),
+                    child: ResponsiveGridRow(
+                      labels: [
+                        for (final column in widget.columns) column.label,
+                      ],
+                      cells: [
+                        for (final column in widget.columns)
+                          Expanded(
+                            flex: column.flex,
+                            child: column.cellBuilder(item),
+                          ),
+                      ],
                     ),
                   ),
                 );

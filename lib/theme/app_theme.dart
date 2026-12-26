@@ -85,6 +85,10 @@ class AppTheme {
       colorScheme: colorScheme,
       scaffoldBackgroundColor: background,
       dividerTheme: DividerThemeData(color: colorScheme.outlineVariant),
+      // Only matters on phones: leaves dialogs as wide as the screen allows.
+      dialogTheme: const DialogThemeData(
+        insetPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      ),
     );
   }
 }

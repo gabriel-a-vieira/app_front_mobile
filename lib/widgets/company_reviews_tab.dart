@@ -115,35 +115,41 @@ class _CompanyReviewsTabState extends State<CompanyReviewsTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  _summary.average.toStringAsFixed(1),
-                  style: const TextStyle(
-                    fontSize: 30,
-                    fontWeight: FontWeight.w800,
+        SizedBox(
+          width: double.infinity,
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 16,
+            runSpacing: 14,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    _summary.average.toStringAsFixed(1),
+                    style: const TextStyle(
+                      fontSize: 30,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
-                ),
-                _stars(_summary.average.round()),
-                const SizedBox(height: 4),
-                Text(
-                  '${_summary.total} avaliacoes',
-                  style: TextStyle(
-                    color: colorScheme.onSurface.withOpacity(0.6),
+                  _stars(_summary.average.round()),
+                  const SizedBox(height: 4),
+                  Text(
+                    '${_summary.total} avaliacoes',
+                    style: TextStyle(
+                      color: colorScheme.onSurface.withOpacity(0.6),
+                    ),
                   ),
-                ),
-              ],
-            ),
-            const Spacer(),
-            FilledButton.icon(
-              onPressed: _review,
-              icon: const Icon(Icons.star_outline),
-              label: const Text('Avaliar estabelecimento'),
-            ),
-          ],
+                ],
+              ),
+              FilledButton.icon(
+                onPressed: _review,
+                icon: const Icon(Icons.star_outline),
+                label: const Text('Avaliar estabelecimento'),
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: 20),
         if (_reviews.isEmpty)
@@ -310,26 +316,30 @@ class _ReviewDialogState extends State<_ReviewDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
+      scrollable: true,
       title: const Text('Sua avaliacao'),
       content: SizedBox(
         width: 480,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(
-                5,
-                (index) => IconButton(
-                  onPressed: () {
-                    setState(() {
-                      _rating = index + 1;
-                    });
-                  },
-                  icon: Icon(
-                    index < _rating ? Icons.star : Icons.star_border,
-                    color: Theme.of(context).colorScheme.rating,
-                    size: 32,
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: List.generate(
+                  5,
+                  (index) => IconButton(
+                    onPressed: () {
+                      setState(() {
+                        _rating = index + 1;
+                      });
+                    },
+                    icon: Icon(
+                      index < _rating ? Icons.star : Icons.star_border,
+                      color: Theme.of(context).colorScheme.rating,
+                      size: 32,
+                    ),
                   ),
                 ),
               ),

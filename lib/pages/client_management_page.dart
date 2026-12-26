@@ -1,3 +1,5 @@
+import 'package:app_front_mobile/widgets/common/adaptive_row.dart';
+import 'package:app_front_mobile/widgets/common/responsive_grid_row.dart';
 import 'package:app_front_mobile/pages/client_form_page.dart';
 import 'package:app_front_mobile/services/client_service.dart';
 import 'package:app_front_mobile/storage/token_storage.dart';
@@ -617,8 +619,9 @@ class _ClientManagementPageState extends State<ClientManagementPage> {
   Widget _buildHeader() {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Row(
+    return AdaptiveRow(
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 16,
       children: [
         Expanded(
           child: Column(
@@ -643,7 +646,6 @@ class _ClientManagementPageState extends State<ClientManagementPage> {
             ],
           ),
         ),
-        const SizedBox(width: 16),
         Wrap(
           spacing: 10,
           runSpacing: 10,
@@ -743,28 +745,28 @@ class _ClientManagementPageState extends State<ClientManagementPage> {
           bottom: BorderSide(color: colorScheme.outline.withOpacity(0.18)),
         ),
       ),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 42,
-            child: Checkbox(
-              tristate: true,
-              value: partiallySelected ? null : allSelected,
-              onChanged: _clients.isEmpty
-                  ? null
-                  : (value) {
-                      setState(() {
-                        if (value == true) {
-                          _selectedIds
-                            ..clear()
-                            ..addAll(_clients.map((item) => item.id));
-                        } else {
-                          _selectedIds.clear();
-                        }
-                      });
-                    },
-            ),
+      child: ResponsiveGridHeader(
+        selectAll: SizedBox(
+          width: 42,
+          child: Checkbox(
+            tristate: true,
+            value: partiallySelected ? null : allSelected,
+            onChanged: _clients.isEmpty
+                ? null
+                : (value) {
+                    setState(() {
+                      if (value == true) {
+                        _selectedIds
+                          ..clear()
+                          ..addAll(_clients.map((item) => item.id));
+                      } else {
+                        _selectedIds.clear();
+                      }
+                    });
+                  },
           ),
+        ),
+        cells: [
           _buildHeaderCell('Nome', flex: 3),
           _buildHeaderCell('CPF/CNPJ', flex: 2),
           _buildHeaderCell('Telefone', flex: 2),
@@ -792,7 +794,7 @@ class _ClientManagementPageState extends State<ClientManagementPage> {
         });
       },
       child: Container(
-        height: 58,
+        height: ResponsiveGridRow.height(context, 58),
         padding: const EdgeInsets.symmetric(horizontal: 14),
         decoration: BoxDecoration(
           color: selected ? colorScheme.primary.withOpacity(0.08) : null,
@@ -800,23 +802,32 @@ class _ClientManagementPageState extends State<ClientManagementPage> {
             bottom: BorderSide(color: colorScheme.outline.withOpacity(0.12)),
           ),
         ),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 42,
-              child: Checkbox(
-                value: selected,
-                onChanged: (value) {
-                  setState(() {
-                    if (value == true) {
-                      _selectedIds.add(client.id);
-                    } else {
-                      _selectedIds.remove(client.id);
-                    }
-                  });
-                },
-              ),
+        child: ResponsiveGridRow(
+          leading: SizedBox(
+            width: 42,
+            child: Checkbox(
+              value: selected,
+              onChanged: (value) {
+                setState(() {
+                  if (value == true) {
+                    _selectedIds.add(client.id);
+                  } else {
+                    _selectedIds.remove(client.id);
+                  }
+                });
+              },
             ),
+          ),
+          labels: [
+            'Nome',
+            'CPF/CNPJ',
+            'Telefone',
+            'Cidade',
+            'UF',
+            'Pagamento',
+            'Status',
+          ],
+          cells: [
             _buildBodyCell(client.name, flex: 3),
             _buildBodyCell(client.cpfCnpj, flex: 2),
             _buildBodyCell(client.phone, flex: 2),
@@ -858,7 +869,7 @@ class _ClientManagementPageState extends State<ClientManagementPage> {
     );
   }
 
-  Widget _buildBodyCell(String value, {required int flex}) {
+  Expanded _buildBodyCell(String value, {required int flex}) {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Expanded(

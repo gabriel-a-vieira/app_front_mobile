@@ -1,3 +1,4 @@
+import 'package:app_front_mobile/utils/responsive.dart';
 import 'package:app_front_mobile/services/customer_appointment_service.dart';
 import 'package:app_front_mobile/storage/token_storage.dart';
 import 'package:app_front_mobile/utils/app_message.dart';
@@ -412,11 +413,20 @@ class _MyAppointmentsPageState extends State<MyAppointmentsPage> {
                                           ),
                                         ),
 
-                                        const SizedBox(width: 10),
-
-                                        _buildStatusBadge(context, item.status),
+                                        if (!isCompactScreen(context)) ...[
+                                          const SizedBox(width: 10),
+                                          _buildStatusBadge(
+                                            context,
+                                            item.status,
+                                          ),
+                                        ],
                                       ],
                                     ),
+
+                                    if (isCompactScreen(context)) ...[
+                                      const SizedBox(height: 7),
+                                      _buildStatusBadge(context, item.status),
+                                    ],
 
                                     const SizedBox(height: 7),
 

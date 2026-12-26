@@ -1,3 +1,5 @@
+import 'package:app_front_mobile/widgets/common/adaptive_row.dart';
+import 'package:app_front_mobile/widgets/common/responsive_grid_row.dart';
 import 'package:app_front_mobile/pages/product_form_page.dart';
 import 'package:app_front_mobile/services/company_lookup_service.dart';
 import 'package:app_front_mobile/services/product_service.dart';
@@ -154,7 +156,8 @@ class _ProductManagementPageState extends State<ProductManagementPage> {
   Future<void> _openCreatePage() async {
     final created = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
-        builder: (_) => ProductFormPage(currentUserRole: widget.currentUserRole),
+        builder: (_) =>
+            ProductFormPage(currentUserRole: widget.currentUserRole),
       ),
     );
 
@@ -308,18 +311,20 @@ class _ProductManagementPageState extends State<ProductManagementPage> {
                                   onPressed: () async {
                                     final token = await _getToken();
 
-                                    final company = await CompanyLookupModal.show(
-                                      context: context,
-                                      token: token,
-                                      service: _companyLookupService,
-                                    );
+                                    final company =
+                                        await CompanyLookupModal.show(
+                                          context: context,
+                                          token: token,
+                                          service: _companyLookupService,
+                                        );
 
                                     if (company == null) return;
 
                                     setModalState(() {
                                       selectedCompanyId = company.id;
                                       selectedCompanyName = company.displayName;
-                                      companyController.text = company.displayName;
+                                      companyController.text =
+                                          company.displayName;
                                     });
                                   },
                                   icon: const Icon(Icons.search),
@@ -335,7 +340,10 @@ class _ProductManagementPageState extends State<ProductManagementPage> {
                         decoration: const InputDecoration(labelText: 'Status'),
                         items: const [
                           DropdownMenuItem(value: '', child: Text('Todos')),
-                          DropdownMenuItem(value: 'ACTIVE', child: Text('Ativos')),
+                          DropdownMenuItem(
+                            value: 'ACTIVE',
+                            child: Text('Ativos'),
+                          ),
                           DropdownMenuItem(
                             value: 'INACTIVE',
                             child: Text('Inativos'),
@@ -534,8 +542,9 @@ class _ProductManagementPageState extends State<ProductManagementPage> {
   Widget _buildHeader() {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Row(
+    return AdaptiveRow(
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 16,
       children: [
         Expanded(
           child: Column(
@@ -560,7 +569,6 @@ class _ProductManagementPageState extends State<ProductManagementPage> {
             ],
           ),
         ),
-        const SizedBox(width: 16),
         Wrap(
           spacing: 10,
           runSpacing: 10,
@@ -662,28 +670,28 @@ class _ProductManagementPageState extends State<ProductManagementPage> {
           bottom: BorderSide(color: colorScheme.outline.withOpacity(0.18)),
         ),
       ),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 42,
-            child: Checkbox(
-              tristate: true,
-              value: partiallySelected ? null : allSelected,
-              onChanged: _products.isEmpty
-                  ? null
-                  : (value) {
-                      setState(() {
-                        if (value == true) {
-                          _selectedIds
-                            ..clear()
-                            ..addAll(_products.map((item) => item.id));
-                        } else {
-                          _selectedIds.clear();
-                        }
-                      });
-                    },
-            ),
+      child: ResponsiveGridHeader(
+        selectAll: SizedBox(
+          width: 42,
+          child: Checkbox(
+            tristate: true,
+            value: partiallySelected ? null : allSelected,
+            onChanged: _products.isEmpty
+                ? null
+                : (value) {
+                    setState(() {
+                      if (value == true) {
+                        _selectedIds
+                          ..clear()
+                          ..addAll(_products.map((item) => item.id));
+                      } else {
+                        _selectedIds.clear();
+                      }
+                    });
+                  },
           ),
+        ),
+        cells: [
           _buildHeaderCell('Produto', flex: 4),
           if (_isMasterAdmin) _buildHeaderCell('Empresa', flex: 2),
           _buildHeaderCell('Preco', flex: 2),
@@ -709,7 +717,7 @@ class _ProductManagementPageState extends State<ProductManagementPage> {
         });
       },
       child: Container(
-        height: 62,
+        height: ResponsiveGridRow.height(context, 62),
         padding: const EdgeInsets.symmetric(horizontal: 14),
         decoration: BoxDecoration(
           color: selected ? colorScheme.primary.withOpacity(0.08) : null,
@@ -717,23 +725,30 @@ class _ProductManagementPageState extends State<ProductManagementPage> {
             bottom: BorderSide(color: colorScheme.outline.withOpacity(0.12)),
           ),
         ),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 42,
-              child: Checkbox(
-                value: selected,
-                onChanged: (value) {
-                  setState(() {
-                    if (value == true) {
-                      _selectedIds.add(product.id);
-                    } else {
-                      _selectedIds.remove(product.id);
-                    }
-                  });
-                },
-              ),
+        child: ResponsiveGridRow(
+          leading: SizedBox(
+            width: 42,
+            child: Checkbox(
+              value: selected,
+              onChanged: (value) {
+                setState(() {
+                  if (value == true) {
+                    _selectedIds.add(product.id);
+                  } else {
+                    _selectedIds.remove(product.id);
+                  }
+                });
+              },
             ),
+          ),
+          labels: [
+            'Produto',
+            if (_isMasterAdmin) 'Empresa',
+            'Preco',
+            'Estoque',
+            'Status',
+          ],
+          cells: [
             Expanded(flex: 4, child: _buildProductCell(product)),
             if (_isMasterAdmin)
               Expanded(
@@ -798,7 +813,10 @@ class _ProductManagementPageState extends State<ProductManagementPage> {
                 product.name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 13,
+                ),
               ),
               if (product.description.trim().isNotEmpty) ...[
                 const SizedBox(height: 3),
@@ -836,7 +854,7 @@ class _ProductManagementPageState extends State<ProductManagementPage> {
     );
   }
 
-  Widget _buildBodyCell(String value, {required int flex}) {
+  Expanded _buildBodyCell(String value, {required int flex}) {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Expanded(
@@ -927,14 +945,20 @@ class _ProductFilters {
   });
 
   bool get hasAdvancedFilters =>
-      status.isNotEmpty || minPrice != null || maxPrice != null || companyId != null;
+      status.isNotEmpty ||
+      minPrice != null ||
+      maxPrice != null ||
+      companyId != null;
 }
 
 class _ProductFilterResult {
   final _ProductFilters filters;
   final String companyName;
 
-  const _ProductFilterResult({required this.filters, required this.companyName});
+  const _ProductFilterResult({
+    required this.filters,
+    required this.companyName,
+  });
 }
 
 class _StatusBadge extends StatelessWidget {

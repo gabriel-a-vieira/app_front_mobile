@@ -1,3 +1,5 @@
+import 'package:app_front_mobile/widgets/common/adaptive_row.dart';
+import 'package:app_front_mobile/widgets/common/responsive_grid_row.dart';
 import 'package:app_front_mobile/pages/service_offering_form_page.dart';
 import 'package:app_front_mobile/services/company_lookup_service.dart';
 import 'package:app_front_mobile/services/service_offering_service.dart';
@@ -693,9 +695,10 @@ class _ServiceOfferingManagementPageState
   Widget _buildHeader() {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Row(
+    return AdaptiveRow(
       crossAxisAlignment: CrossAxisAlignment.start,
 
+      spacing: 16,
       children: [
         Expanded(
           child: Column(
@@ -728,29 +731,35 @@ class _ServiceOfferingManagementPageState
             ],
           ),
         ),
-
-        const SizedBox(width: 16),
-
         Wrap(
           spacing: 10,
           runSpacing: 10,
 
           children: [
-            if (UserPermissions.can(SystemModule.serviceOffering, CrudAction.create))
+            if (UserPermissions.can(
+              SystemModule.serviceOffering,
+              CrudAction.create,
+            ))
               _buildActionButton(
                 label: 'Inserir',
                 icon: Icons.add,
                 onPressed: _openCreatePage,
               ),
 
-            if (UserPermissions.can(SystemModule.serviceOffering, CrudAction.update))
+            if (UserPermissions.can(
+              SystemModule.serviceOffering,
+              CrudAction.update,
+            ))
               _buildActionButton(
                 label: 'Editar',
                 icon: Icons.edit_outlined,
                 onPressed: _openEditPage,
               ),
 
-            if (UserPermissions.can(SystemModule.serviceOffering, CrudAction.delete))
+            if (UserPermissions.can(
+              SystemModule.serviceOffering,
+              CrudAction.delete,
+            ))
               _buildActionButton(
                 label: 'Excluir',
                 icon: Icons.delete_outline,
@@ -893,36 +902,31 @@ class _ServiceOfferingManagementPageState
           ? AppColors.darkSurfaceElevated
           : colorScheme.surfaceContainerHighest,
 
-      child: Row(
-        children: [
-          SizedBox(
-            width: 42,
+      child: ResponsiveGridHeader(
+        selectAll: SizedBox(
+          width: 42,
 
-            child: Checkbox(
-              value: allSelected,
+          child: Checkbox(
+            value: allSelected,
 
-              onChanged: (value) {
-                setState(() {
-                  if (value == true) {
-                    _selectedIds
-                      ..clear()
-                      ..addAll(_services.map((service) => service.id));
-                  } else {
-                    _selectedIds.clear();
-                  }
-                });
-              },
-            ),
+            onChanged: (value) {
+              setState(() {
+                if (value == true) {
+                  _selectedIds
+                    ..clear()
+                    ..addAll(_services.map((service) => service.id));
+                } else {
+                  _selectedIds.clear();
+                }
+              });
+            },
           ),
-
+        ),
+        cells: [
           _headerCell('Nome', flex: 3),
-
           _headerCell('Duracao', flex: 2),
-
           _headerCell('Preco', flex: 2),
-
           _headerCell('Status', flex: 2),
-
           if (widget.isMasterAdmin) _headerCell('Empresa', flex: 3),
         ],
       ),
@@ -946,7 +950,7 @@ class _ServiceOfferingManagementPageState
       },
 
       child: Container(
-        height: 58,
+        height: ResponsiveGridRow.height(context, 58),
 
         padding: const EdgeInsets.symmetric(horizontal: 14),
 
@@ -958,32 +962,35 @@ class _ServiceOfferingManagementPageState
           ),
         ),
 
-        child: Row(
-          children: [
-            SizedBox(
-              width: 42,
+        child: ResponsiveGridRow(
+          leading: SizedBox(
+            width: 42,
 
-              child: Checkbox(
-                value: selected,
+            child: Checkbox(
+              value: selected,
 
-                onChanged: (value) {
-                  setState(() {
-                    if (value == true) {
-                      _selectedIds.add(service.id);
-                    } else {
-                      _selectedIds.remove(service.id);
-                    }
-                  });
-                },
-              ),
+              onChanged: (value) {
+                setState(() {
+                  if (value == true) {
+                    _selectedIds.add(service.id);
+                  } else {
+                    _selectedIds.remove(service.id);
+                  }
+                });
+              },
             ),
-
+          ),
+          labels: [
+            'Nome',
+            'Duracao',
+            'Preco',
+            'Status',
+            if (widget.isMasterAdmin) 'Empresa',
+          ],
+          cells: [
             _bodyCell(service.name, flex: 3),
-
             _bodyCell(_formatDuration(service.durationMinutes), flex: 2),
-
             _bodyCell(_formatPrice(service.price), flex: 2),
-
             Expanded(
               flex: 2,
 
@@ -993,7 +1000,6 @@ class _ServiceOfferingManagementPageState
                 child: _StatusBadge(status: service.status),
               ),
             ),
-
             if (widget.isMasterAdmin) _bodyCell(service.companyId, flex: 3),
           ],
         ),
@@ -1015,7 +1021,7 @@ class _ServiceOfferingManagementPageState
     );
   }
 
-  Widget _bodyCell(String value, {required int flex}) {
+  Expanded _bodyCell(String value, {required int flex}) {
     return Expanded(
       flex: flex,
 
@@ -1110,7 +1116,9 @@ class _StatusBadge extends StatelessWidget {
         active ? 'Ativo' : 'Inativo',
 
         style: TextStyle(
-          color: active ? Theme.of(context).colorScheme.success : colorScheme.error,
+          color: active
+              ? Theme.of(context).colorScheme.success
+              : colorScheme.error,
 
           fontSize: 12,
 
