@@ -8,7 +8,8 @@ enum SystemModule {
   availability,
   product,
   user,
-  appointment;
+  appointment,
+  report;
 
   String get apiValue {
     switch (this) {
@@ -26,6 +27,8 @@ enum SystemModule {
         return 'USER';
       case SystemModule.appointment:
         return 'APPOINTMENT';
+      case SystemModule.report:
+        return 'REPORT';
     }
   }
 
@@ -45,6 +48,8 @@ enum SystemModule {
         return 'Usuarios';
       case SystemModule.appointment:
         return 'Agendamentos';
+      case SystemModule.report:
+        return 'Relatórios';
     }
   }
 

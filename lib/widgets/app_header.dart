@@ -12,6 +12,7 @@ import 'package:schedule_app_front/pages/product_management_page.dart';
 import 'package:schedule_app_front/pages/professional_management_page.dart';
 import 'package:schedule_app_front/pages/profile_page.dart';
 import 'package:schedule_app_front/pages/register_page.dart';
+import 'package:schedule_app_front/pages/report_page.dart';
 import 'package:schedule_app_front/pages/schedule_block_management_page.dart';
 import 'package:schedule_app_front/pages/service_offering_management_page.dart';
 import 'package:schedule_app_front/pages/user_management_page.dart';
@@ -111,8 +112,18 @@ class _AppHeaderState extends State<AppHeader> {
     return _loggedUserRole == 'COMPANY_ADMIN';
   }
 
+  bool get _isProfessional {
+    return _loggedUserRole == 'PROFESSIONAL';
+  }
+
   bool get _canSeeAdminMenu {
     return _isMasterAdmin || _isCompanyAdmin;
+  }
+
+  /// Professionals have no management menu, only their own numbers.
+  bool get _canSeeOwnReports {
+    return _isProfessional &&
+        UserPermissions.can(SystemModule.report, CrudAction.list);
   }
 
   @override
@@ -270,6 +281,14 @@ class _AppHeaderState extends State<AppHeader> {
     );
   }
 
+  Future<void> _openReportPage() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => ReportPage(currentUserRole: _loggedUserRole ?? ''),
+      ),
+    );
+  }
+
   void _openLoginModal(BuildContext context) {
     showDialog(
       context: context,
@@ -407,6 +426,8 @@ class _AppHeaderState extends State<AppHeader> {
           Icons.design_services_outlined,
           _openServiceOfferingManagementPage,
         ),
+      if (canList(SystemModule.report))
+        _AdminEntry('Relatórios', Icons.bar_chart_outlined, _openReportPage),
     ];
   }
 
@@ -463,6 +484,12 @@ class _AppHeaderState extends State<AppHeader> {
                 _openMyAppointmentsPage,
                 selected: widget.currentRoute == AppHeaderRoute.myAppointments,
               ),
+              if (_canSeeOwnReports)
+                item(
+                  'Relatórios',
+                  const Icon(Icons.bar_chart_outlined),
+                  _openReportPage,
+                ),
               if (adminEntries.isNotEmpty) ...[
                 const Divider(),
                 Padding(
@@ -840,6 +867,13 @@ class _AppHeaderState extends State<AppHeader> {
             selected: widget.currentRoute == AppHeaderRoute.myAppointments,
             onTap: _openMyAppointmentsPage,
           ),
+          if (_canSeeOwnReports)
+            _buildNavItem(
+              context,
+              label: 'Relatórios',
+              selected: false,
+              onTap: _openReportPage,
+            ),
           if (_canSeeAdminMenu) _buildAdminMenu(context),
         ],
       ),

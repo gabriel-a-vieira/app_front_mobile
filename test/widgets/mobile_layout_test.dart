@@ -5,6 +5,7 @@ import 'package:schedule_app_front/pages/company_management_page.dart';
 import 'package:schedule_app_front/pages/permission_management_page.dart';
 import 'package:schedule_app_front/pages/product_management_page.dart';
 import 'package:schedule_app_front/pages/professional_management_page.dart';
+import 'package:schedule_app_front/pages/report_page.dart';
 import 'package:schedule_app_front/pages/schedule_block_management_page.dart';
 import 'package:schedule_app_front/pages/service_offering_management_page.dart';
 import 'package:schedule_app_front/pages/user_management_page.dart';
@@ -44,6 +45,7 @@ void main() {
     'produtos': const ProductManagementPage(currentUserRole: role),
     'profissionais': const ProfessionalManagementPage(currentUserRole: role),
     'bloqueios': const ScheduleBlockManagementPage(currentUserRole: role),
+    'relatorios': const ReportPage(currentUserRole: role),
     'servicos': const ServiceOfferingManagementPage(currentUserRole: role),
     'usuarios': const UserManagementPage(currentUserRole: role),
   };
