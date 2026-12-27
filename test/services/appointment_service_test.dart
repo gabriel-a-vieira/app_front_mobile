@@ -53,6 +53,48 @@ void main() {
       final options = captured.single as Options;
       expect(options.headers?['Content-Type'], 'application/json');
     });
+
+    test('registerOutcome patches the status of every selected id', () async {
+      when(
+        () => dio.patch(any(), data: any(named: 'data'), options: any(named: 'options')),
+      ).thenAnswer(
+        (_) async => Response(
+          requestOptions: RequestOptions(path: baseUrl),
+          statusCode: 204,
+        ),
+      );
+
+      await service.registerOutcome(token: 't', ids: ['a', 'b'], status: 'NO_SHOW');
+
+      verify(
+        () => dio.patch(
+          '$baseUrl/status',
+          data: {'ids': ['a', 'b'], 'status': 'NO_SHOW'},
+          options: any(named: 'options'),
+        ),
+      ).called(1);
+    });
+
+    test('findAwaitingOutcome hits its own endpoint with search and company', () async {
+      when(
+        () => dio.get(any(), queryParameters: any(named: 'queryParameters'), options: any(named: 'options')),
+      ).thenAnswer(
+        (_) async => Response(
+          requestOptions: RequestOptions(path: baseUrl),
+          data: {'content': [], 'number': 0, 'totalPages': 0, 'first': true, 'last': true},
+        ),
+      );
+
+      await service.findAwaitingOutcome(token: 't', page: 0, size: 10, search: 'ana', companyId: 'c1');
+
+      verify(
+        () => dio.get(
+          '$baseUrl/awaiting-outcome',
+          queryParameters: {'page': 0, 'size': 10, 'search': 'ana', 'companyId': 'c1'},
+          options: any(named: 'options'),
+        ),
+      ).called(1);
+    });
   });
 
   group('AppointmentSummary.fromJson', () {

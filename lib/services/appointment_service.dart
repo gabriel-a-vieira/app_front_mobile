@@ -35,6 +35,43 @@ class AppointmentService {
     );
   }
 
+  /// Appointments that already started and nobody marked as attended/no-show.
+  Future<AppointmentPage> findAwaitingOutcome({
+    required String token,
+    required int page,
+    required int size,
+    String search = '',
+    String companyId = '',
+  }) async {
+    final response = await _dio.get(
+      '$baseUrl/awaiting-outcome',
+      queryParameters: {
+        'page': page,
+        'size': size,
+        if (search.isNotEmpty) 'search': search,
+        if (companyId.isNotEmpty) 'companyId': companyId,
+      },
+      options: Options(headers: {'Authorization': 'Bearer $token'}),
+    );
+
+    return AppointmentPage.fromJson(
+      Map<String, dynamic>.from(response.data as Map),
+    );
+  }
+
+  /// [status] is `COMPLETED` or `NO_SHOW`.
+  Future<void> registerOutcome({
+    required String token,
+    required List<String> ids,
+    required String status,
+  }) async {
+    await _dio.patch(
+      '$baseUrl/status',
+      data: {'ids': ids, 'status': status},
+      options: Options(headers: {'Authorization': 'Bearer $token'}),
+    );
+  }
+
   Future<AppointmentSummary> findById({
     required String token,
     required String id,
