@@ -59,6 +59,13 @@ extension StatusColors on ColorScheme {
   Color get warning =>
       _isDark ? const Color(0xFFFBBF24) : const Color(0xFF92400E);
 
+  /// Chart fills. Checked for color blindness as a pair, on both surfaces;
+  /// never use them for text.
+  Color get chartRealized => const Color(0xFF059669);
+
+  Color get chartExpected =>
+      _isDark ? const Color(0xFF3B82F6) : const Color(0xFF1D4ED8);
+
   Color get favorite => const Color(0xFFE5484D);
 
   Color get rating => const Color(0xFFF59E0B);
