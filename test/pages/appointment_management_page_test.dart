@@ -44,7 +44,7 @@ void main() {
   }
 
   testWidgets(
-    'Inserir, Editar, Cancelar and Filtros use a square 8px-radius shape',
+    'toolbar and outcome buttons use a square 8px-radius shape',
     (tester) async {
       await useDesktopTestSurface(tester);
 
@@ -57,7 +57,7 @@ void main() {
 
       for (final entry in {
         FilledButton: ['Inserir', 'Editar', 'Cancelar'],
-        OutlinedButton: ['Filtros'],
+        OutlinedButton: ['Filtros', 'Concluir', 'Não compareceu'],
       }.entries) {
         for (final label in entry.value) {
           final shape = squareShapeOf(tester, entry.key, label);

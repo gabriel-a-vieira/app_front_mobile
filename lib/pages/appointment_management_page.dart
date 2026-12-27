@@ -48,6 +48,8 @@ class _AppointmentManagementPageState extends State<AppointmentManagementPage> {
 
   CompanyLookupOption? _filterCompany;
 
+  bool _awaitingOutcome = false;
+
   bool _loading = true;
   bool _loadingMore = false;
 
@@ -81,6 +83,28 @@ class _AppointmentManagementPageState extends State<AppointmentManagementPage> {
     return token;
   }
 
+  Future<AppointmentPage> _fetchPage(int page) async {
+    final token = await _getToken();
+    final search = _searchCtrl.text.trim();
+
+    if (_awaitingOutcome) {
+      return _appointmentService.findAwaitingOutcome(
+        token: token,
+        page: page,
+        size: _size,
+        search: search,
+        companyId: _filters.companyId,
+      );
+    }
+
+    return _appointmentService.findAll(
+      token: token,
+      page: page,
+      size: _size,
+      filters: _filters.copyWith(search: search),
+    );
+  }
+
   Future<void> _load() async {
     setState(() {
       _loading = true;
@@ -93,14 +117,7 @@ class _AppointmentManagementPageState extends State<AppointmentManagementPage> {
     });
 
     try {
-      final token = await _getToken();
-
-      final result = await _appointmentService.findAll(
-        token: token,
-        page: 0,
-        size: _size,
-        filters: _filters.copyWith(search: _searchCtrl.text.trim()),
-      );
+      final result = await _fetchPage(0);
 
       if (!mounted) return;
 
@@ -134,14 +151,7 @@ class _AppointmentManagementPageState extends State<AppointmentManagementPage> {
     });
 
     try {
-      final token = await _getToken();
-
-      final result = await _appointmentService.findAll(
-        token: token,
-        page: _page + 1,
-        size: _size,
-        filters: _filters.copyWith(search: _searchCtrl.text.trim()),
-      );
+      final result = await _fetchPage(_page + 1);
 
       if (!mounted) return;
 
@@ -257,6 +267,79 @@ class _AppointmentManagementPageState extends State<AppointmentManagementPage> {
     }
   }
 
+  Future<void> _registerOutcome(String status) async {
+    if (_selectedIds.isEmpty) {
+      AppMessage.info(context, 'Selecione um ou mais agendamentos.');
+      return;
+    }
+
+    try {
+      final token = await _getToken();
+
+      await _appointmentService.registerOutcome(
+        token: token,
+        ids: _selectedIds.toList(),
+        status: status,
+      );
+
+      if (!mounted) return;
+
+      AppMessage.success(
+        context,
+        status == 'COMPLETED'
+            ? 'Atendimento concluído com sucesso'
+            : 'Falta registrada com sucesso',
+      );
+
+      await _load();
+    } catch (e) {
+      if (!mounted) return;
+
+      AppMessage.apiError(context, e, fallback: 'Erro ao registrar a baixa.');
+    }
+  }
+
+  Widget _outcomeBar() {
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(8),
+    );
+
+    return Wrap(
+      spacing: 10,
+      runSpacing: 10,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        FilterChip(
+          label: const Text('Aguardando baixa'),
+          selected: _awaitingOutcome,
+          onSelected: _loading || _loadingMore
+              ? null
+              : (value) {
+                  setState(() => _awaitingOutcome = value);
+                  _load();
+                },
+        ),
+        if (UserPermissions.can(
+          SystemModule.appointment,
+          CrudAction.update,
+        )) ...[
+          OutlinedButton.icon(
+            onPressed: () => _registerOutcome('COMPLETED'),
+            icon: const Icon(Icons.check_circle_outline),
+            label: const Text('Concluir'),
+            style: OutlinedButton.styleFrom(shape: shape),
+          ),
+          OutlinedButton.icon(
+            onPressed: () => _registerOutcome('NO_SHOW'),
+            icon: const Icon(Icons.person_off_outlined),
+            label: const Text('Não compareceu'),
+            style: OutlinedButton.styleFrom(shape: shape),
+          ),
+        ],
+      ],
+    );
+  }
+
   Future<void> _filtersModal() async {
     String status = _filters.status;
 
@@ -338,11 +421,11 @@ class _AppointmentManagementPageState extends State<AppointmentManagementPage> {
                         ),
                         DropdownMenuItem(
                           value: 'COMPLETED',
-                          child: Text('Concluido'),
+                          child: Text('Concluído'),
                         ),
                         DropdownMenuItem(
                           value: 'NO_SHOW',
-                          child: Text('Nao compareceu'),
+                          child: Text('Não compareceu'),
                         ),
                       ],
                       onChanged: (value) {
@@ -443,6 +526,7 @@ class _AppointmentManagementPageState extends State<AppointmentManagementPage> {
     setState(() {
       _filters = result.filters;
       _filterCompany = result.company;
+      _awaitingOutcome = false;
     });
 
     await _load();
@@ -453,8 +537,8 @@ class _AppointmentManagementPageState extends State<AppointmentManagementPage> {
       'SCHEDULED' => 'Agendado',
       'CONFIRMED' => 'Confirmado',
       'CANCELLED' => 'Cancelado',
-      'COMPLETED' => 'Concluido',
-      'NO_SHOW' => 'Nao compareceu',
+      'COMPLETED' => 'Concluído',
+      'NO_SHOW' => 'Não compareceu',
       _ => value,
     };
   }
@@ -708,6 +792,10 @@ class _AppointmentManagementPageState extends State<AppointmentManagementPage> {
                     ),
                   ),
                 ),
+
+                const SizedBox(height: 14),
+
+                _outcomeBar(),
 
                 const SizedBox(height: 22),
 
